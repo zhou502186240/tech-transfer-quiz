@@ -1,0 +1,1187 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>技术转移工程师 - 专业知识练习</title>
+<style>
+:root {
+  --primary: #1a73e8;
+  --primary-light: #e8f0fe;
+  --success: #0f9d58;
+  --success-light: #e6f4ea;
+  --danger: #ea4335;
+  --danger-light: #fce8e6;
+  --warning: #f9ab00;
+  --warning-light: #fef7e0;
+  --bg: #f5f7fa;
+  --card: #ffffff;
+  --text: #202124;
+  --text-secondary: #5f6368;
+  --border: #e0e0e0;
+  --shadow: 0 1px 3px rgba(0,0,0,0.08), 0 1px 2px rgba(0,0,0,0.06);
+  --shadow-lg: 0 4px 6px rgba(0,0,0,0.07), 0 10px 15px rgba(0,0,0,0.08);
+  --radius: 12px;
+  --radius-sm: 8px;
+}
+
+* { margin: 0; padding: 0; box-sizing: border-box; }
+
+body {
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif;
+  background: var(--bg);
+  color: var(--text);
+  min-height: 100vh;
+  line-height: 1.6;
+}
+
+/* Layout */
+.app-container {
+  display: flex;
+  min-height: 100vh;
+}
+
+/* Sidebar */
+.sidebar {
+  width: 240px;
+  background: linear-gradient(180deg, #1a3c5e 0%, #1a5276 100%);
+  color: #fff;
+  display: flex;
+  flex-direction: column;
+  position: fixed;
+  left: 0;
+  top: 0;
+  bottom: 0;
+  z-index: 100;
+  transition: transform 0.3s;
+}
+
+.sidebar-header {
+  padding: 24px 20px;
+  border-bottom: 1px solid rgba(255,255,255,0.1);
+}
+
+.sidebar-header h1 {
+  font-size: 17px;
+  font-weight: 700;
+  line-height: 1.4;
+}
+
+.sidebar-header .subtitle {
+  font-size: 12px;
+  opacity: 0.7;
+  margin-top: 4px;
+}
+
+.sidebar-nav {
+  flex: 1;
+  padding: 12px 0;
+}
+
+.nav-item {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 12px 20px;
+  cursor: pointer;
+  transition: all 0.2s;
+  font-size: 14px;
+  font-weight: 500;
+  color: rgba(255,255,255,0.7);
+  border-left: 3px solid transparent;
+}
+
+.nav-item:hover {
+  background: rgba(255,255,255,0.08);
+  color: #fff;
+}
+
+.nav-item.active {
+  background: rgba(255,255,255,0.12);
+  color: #fff;
+  border-left-color: #64b5f6;
+  font-weight: 600;
+}
+
+.nav-item .icon { font-size: 18px; width: 22px; text-align: center; }
+
+.nav-badge {
+  margin-left: auto;
+  background: var(--danger);
+  color: #fff;
+  font-size: 11px;
+  padding: 2px 8px;
+  border-radius: 10px;
+  font-weight: 600;
+}
+
+/* Main */
+.main {
+  margin-left: 240px;
+  flex: 1;
+  padding: 32px;
+  max-width: 900px;
+}
+
+.page { display: none; }
+.page.active { display: block; }
+
+/* Cards */
+.card {
+  background: var(--card);
+  border-radius: var(--radius);
+  padding: 24px;
+  margin-bottom: 20px;
+  box-shadow: var(--shadow);
+}
+
+.card-header {
+  font-size: 18px;
+  font-weight: 700;
+  margin-bottom: 16px;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+/* Stats Grid */
+.stats-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+  gap: 16px;
+  margin-bottom: 24px;
+}
+
+.stat-card {
+  background: var(--card);
+  border-radius: var(--radius);
+  padding: 20px;
+  box-shadow: var(--shadow);
+  text-align: center;
+}
+
+.stat-value {
+  font-size: 36px;
+  font-weight: 800;
+  background: linear-gradient(135deg, var(--primary), #5b9cf5);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+.stat-value.success { background: linear-gradient(135deg, var(--success), #34a853); -webkit-background-clip: text; -webkit-text-fill-color: transparent; }
+.stat-value.danger { background: linear-gradient(135deg, var(--danger), #ff6d60); -webkit-background-clip: text; -webkit-text-fill-color: transparent; }
+.stat-value.warning { background: linear-gradient(135deg, var(--warning), #fbc02d); -webkit-background-clip: text; -webkit-text-fill-color: transparent; }
+
+.stat-label {
+  font-size: 13px;
+  color: var(--text-secondary);
+  margin-top: 4px;
+}
+
+/* Buttons */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 10px 20px;
+  border: none;
+  border-radius: var(--radius-sm);
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.2s;
+}
+
+.btn-primary {
+  background: var(--primary);
+  color: #fff;
+}
+.btn-primary:hover { background: #1557b0; }
+
+.btn-success {
+  background: var(--success);
+  color: #fff;
+}
+.btn-success:hover { background: #0b8043; }
+
+.btn-outline {
+  background: transparent;
+  border: 1.5px solid var(--border);
+  color: var(--text);
+}
+.btn-outline:hover { background: var(--bg); }
+
+.btn-sm { padding: 6px 14px; font-size: 12px; }
+.btn-lg { padding: 14px 32px; font-size: 16px; }
+.btn-block { display: flex; width: 100%; justify-content: center; }
+
+.btn:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+/* Question Card */
+.question-number {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 32px;
+  height: 32px;
+  background: var(--primary);
+  color: #fff;
+  border-radius: 50%;
+  font-size: 14px;
+  font-weight: 700;
+  margin-right: 8px;
+}
+
+.difficulty-badge {
+  display: inline-block;
+  padding: 2px 10px;
+  border-radius: 12px;
+  font-size: 12px;
+  font-weight: 600;
+}
+
+.difficulty-简单 { background: var(--success-light); color: var(--success); }
+.difficulty-中等 { background: var(--warning-light); color: #e37400; }
+.difficulty-困难 { background: var(--danger-light); color: var(--danger); }
+
+.question-text {
+  font-size: 16px;
+  font-weight: 600;
+  line-height: 1.7;
+  margin: 16px 0;
+  padding: 16px;
+  background: var(--bg);
+  border-radius: var(--radius-sm);
+  border-left: 4px solid var(--primary);
+}
+
+/* Options */
+.options-list {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.option-item {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  padding: 14px 16px;
+  border: 2px solid var(--border);
+  border-radius: var(--radius-sm);
+  cursor: pointer;
+  transition: all 0.2s;
+  font-size: 15px;
+}
+
+.option-item:hover { border-color: var(--primary); background: var(--primary-light); }
+
+.option-item.selected { border-color: var(--primary); background: var(--primary-light); }
+.option-item.correct { border-color: var(--success); background: var(--success-light); }
+.option-item.wrong { border-color: var(--danger); background: var(--danger-light); }
+.option-item.reveal-correct { border-color: var(--success); background: var(--success-light); }
+
+.option-letter {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  font-weight: 700;
+  font-size: 13px;
+  flex-shrink: 0;
+  background: var(--bg);
+  color: var(--text-secondary);
+}
+
+.option-item.selected .option-letter { background: var(--primary); color: #fff; }
+.option-item.correct .option-letter { background: var(--success); color: #fff; }
+.option-item.wrong .option-letter { background: var(--danger); color: #fff; }
+.option-item.reveal-correct .option-letter { background: var(--success); color: #fff; }
+
+.option-text { flex: 1; }
+
+/* Feedback */
+.feedback {
+  margin-top: 16px;
+  padding: 14px 18px;
+  border-radius: var(--radius-sm);
+  font-weight: 600;
+  display: none;
+}
+
+.feedback.show { display: block; }
+.feedback.correct { background: var(--success-light); color: #1e7e34; }
+.feedback.wrong { background: var(--danger-light); color: #c62828; }
+
+/* Progress Bar */
+.progress-bar-outer {
+  height: 6px;
+  background: var(--border);
+  border-radius: 3px;
+  margin: 16px 0;
+}
+
+.progress-bar-inner {
+  height: 100%;
+  background: var(--primary);
+  border-radius: 3px;
+  transition: width 0.4s ease;
+}
+
+/* Ebbinghaus Timeline */
+.ebbinghaus-timeline {
+  display: flex;
+  gap: 12px;
+  margin: 16px 0;
+  flex-wrap: wrap;
+}
+
+.timeline-stage {
+  flex: 1;
+  min-width: 80px;
+  text-align: center;
+  padding: 12px 8px;
+  border-radius: var(--radius-sm);
+  background: var(--bg);
+  border: 2px solid var(--border);
+}
+
+.timeline-stage.active { border-color: var(--primary); background: var(--primary-light); }
+.timeline-stage.due { border-color: var(--danger); background: var(--danger-light); animation: pulse 2s infinite; }
+.timeline-stage.done { border-color: var(--success); background: var(--success-light); }
+
+.timeline-day { font-size: 20px; font-weight: 800; }
+.timeline-label { font-size: 11px; color: var(--text-secondary); margin-top: 2px; }
+
+@keyframes pulse {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.7; }
+}
+
+/* Review List */
+.review-item {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 12px 16px;
+  border-bottom: 1px solid var(--border);
+  cursor: pointer;
+  transition: background 0.15s;
+}
+
+.review-item:hover { background: var(--bg); }
+
+.review-item .q-preview {
+  flex: 1;
+  font-size: 14px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  margin-right: 12px;
+}
+
+.review-item .stage-info {
+  font-size: 12px;
+  color: var(--text-secondary);
+  white-space: nowrap;
+}
+
+/* Modal */
+.modal-overlay {
+  display: none;
+  position: fixed;
+  inset: 0;
+  background: rgba(0,0,0,0.5);
+  z-index: 200;
+  align-items: center;
+  justify-content: center;
+}
+
+.modal-overlay.show { display: flex; }
+
+.modal {
+  background: var(--card);
+  border-radius: var(--radius);
+  padding: 32px;
+  max-width: 500px;
+  width: 90%;
+  box-shadow: var(--shadow-lg);
+  text-align: center;
+}
+
+.modal h2 { font-size: 20px; margin-bottom: 12px; }
+.modal p { color: var(--text-secondary); margin-bottom: 20px; }
+
+.modal-actions {
+  display: flex;
+  gap: 12px;
+  justify-content: center;
+}
+
+/* Confidence selector */
+.confidence-selector {
+  display: flex;
+  gap: 8px;
+  margin: 16px 0;
+}
+
+.confidence-btn {
+  flex: 1;
+  padding: 12px;
+  border: 2px solid var(--border);
+  border-radius: var(--radius-sm);
+  cursor: pointer;
+  text-align: center;
+  font-weight: 600;
+  font-size: 14px;
+  transition: all 0.2s;
+}
+
+.confidence-btn:hover { border-color: var(--primary); }
+.confidence-btn.selected { border-color: var(--primary); background: var(--primary-light); color: var(--primary); }
+
+/* Tabs */
+.tabs {
+  display: flex;
+  gap: 0;
+  border-bottom: 2px solid var(--border);
+  margin-bottom: 20px;
+}
+
+.tab-item {
+  padding: 10px 20px;
+  cursor: pointer;
+  font-weight: 500;
+  font-size: 14px;
+  color: var(--text-secondary);
+  border-bottom: 2px solid transparent;
+  margin-bottom: -2px;
+  transition: all 0.2s;
+}
+
+.tab-item.active {
+  color: var(--primary);
+  border-bottom-color: var(--primary);
+}
+
+/* Mobile */
+@media (max-width: 768px) {
+  .sidebar {
+    width: 100%;
+    height: auto;
+    position: relative;
+  }
+  .sidebar-nav { display: flex; overflow-x: auto; padding: 8px; }
+  .nav-item { flex-shrink: 0; border-left: none; border-bottom: 3px solid transparent; padding: 10px 16px; }
+  .nav-item.active { border-left: none; border-bottom-color: #64b5f6; }
+  .main { margin-left: 0; padding: 20px; }
+  .stats-grid { grid-template-columns: repeat(2, 1fr); }
+}
+
+/* Empty state */
+.empty-state {
+  text-align: center;
+  padding: 40px;
+  color: var(--text-secondary);
+}
+
+.empty-state .icon { font-size: 48px; margin-bottom: 12px; }
+
+/* Reset */
+.reset-link {
+  color: var(--danger);
+  cursor: pointer;
+  font-size: 13px;
+  text-decoration: underline;
+  margin-top: 16px;
+  display: inline-block;
+}
+</style>
+</head>
+<body>
+
+<div class="app-container">
+  <!-- Sidebar -->
+  <aside class="sidebar">
+    <div class="sidebar-header">
+      <h1>📋 技术转移工程师</h1>
+      <div class="subtitle">专业知识题库 · 高级</div>
+    </div>
+    <nav class="sidebar-nav" id="sidebarNav">
+      <div class="nav-item active" data-page="dashboard">
+        <span class="icon">📊</span> 学习看板
+      </div>
+      <div class="nav-item" data-page="practice">
+        <span class="icon">✍️</span> 顺序练习
+      </div>
+      <div class="nav-item" data-page="random">
+        <span class="icon">🎲</span> 随机刷题
+      </div>
+      <div class="nav-item" data-page="review">
+        <span class="icon">🧠</span> 艾宾浩斯复习
+        <span class="nav-badge" id="reviewBadge" style="display:none">0</span>
+      </div>
+      <div class="nav-item" data-page="wrongbook">
+        <span class="icon">📕</span> 错题本
+        <span class="nav-badge" id="wrongBadge" style="display:none">0</span>
+      </div>
+    </nav>
+  </aside>
+
+  <!-- Main Content -->
+  <main class="main" id="mainContent"></main>
+</div>
+
+<script>
+// ==================== DATA ====================
+const ALL_QUESTIONS = [{"id": 1, "label": "技术转移转化服务-技术转移工程师-高级-简单", "type": "单选", "difficulty": "简单", "question": "技术经理人在组织技术项目评审时，若发现项目进度滞后于计划，且核心技术难题尚未突破，应优先采取以下哪项措施？", "answer": "B", "options": {"A": "立即调整项目范围，删减未完成的技术模块", "B": "组织技术专家复盘难题，制定专项攻关方案，同步优化进度计划", "C": "更换项目负责人，重新组建项目团队", "D": "暂停项目，等待市场环境变化后再重启"}}, {"id": 2, "label": "技术转移转化服务-技术转移工程师-高级-中等", "type": "单选", "difficulty": "中等", "question": "下列哪种知识产权类型，其保护期限不受“申请日”限制，且无需缴纳年费，只要该权利的载体受法律保护即可持续享有？", "answer": "D", "options": {"A": "发明专利", "B": "实用新型专利", "C": "外观设计专利", "D": "著作权"}}, {"id": 3, "label": "技术转移转化服务-技术转移工程师-高级-中等", "type": "单选", "difficulty": "中等", "question": "技术评估中，“收益法”的核心是通过预测技术未来产生的经济收益，并采用适当的“折现率”将其折算为当前价值。下列哪项因素不会直接影响折现率的确定？", "answer": "B", "options": {"A": "技术的市场风险程度", "B": "技术研发团队的稳定性", "C": "行业平均收益率", "D": "宏观经济利率水平"}}, {"id": 4, "label": "技术转移转化服务-技术转移工程师-高级-中等", "type": "单选", "difficulty": "中等", "question": "企业与高校签订“技术开发合同”，约定由高校为企业研发某新型材料技术，研发成果的知识产权归企业所有。此类合同属于技术合同中的哪一类别？", "answer": "B", "options": {"A": "技术转让合同", "B": "技术开发合同", "C": "技术咨询合同", "D": "技术服务合同"}}, {"id": 5, "label": "技术转移转化服务-技术转移工程师-高级-困难", "type": "单选", "difficulty": "困难", "question": "技术团队管理中，“激励机制”设计需结合技术人员的职业特点。下列哪种激励方式最适合核心技术人员，以长期绑定其与企业的利益？", "answer": "C", "options": {"A": "月度绩效奖金", "B": "年度加薪", "C": "股权激励", "D": "节日福利补贴"}}, {"id": 6, "label": "技术转移转化服务-技术转移工程师-高级-中等", "type": "单选", "difficulty": "中等", "question": "某科技企业计划将其拥有的一项发明专利许可给下游企业使用，技术经理人需协助设计许可模式。下列哪种许可模式下，企业可以保留自身使用专利的权利，同时允许多家被许可方使用？", "answer": "C", "options": {"A": "独占许可", "B": "排他许可", "C": "普通许可", "D": "交叉许可"}}, {"id": 7, "label": "技术转移转化服务-技术转移工程师-高级-中等", "type": "单选", "difficulty": "中等", "question": "技术战略制定中，“差异化战略”的核心目标是通过技术创新形成企业的独特竞争优势。下列哪项不属于技术差异化战略的实施路径？", "answer": "C", "options": {"A": "研发行业内尚未应用的新技术", "B": "优化现有技术的性能，提升产品质量优势", "C": "降低技术生产成本，以低价抢占市场", "D": "开发满足细分市场需求的定制化技术"}}, {"id": 8, "label": "技术转移转化服务-技术转移工程师-高级-简单", "type": "单选", "difficulty": "简单", "question": "技术成果转化过程中，“市场验证”阶段的主要任务是验证技术产品的市场接受度。下列哪项活动不属于市场验证的核心内容？", "answer": "C", "options": {"A": "小批量生产产品并进行试销", "B": "开展目标客户调研，收集产品使用反馈", "C": "优化技术研发方案，提升产品性能", "D": "分析竞品市场份额，确定产品定价策略"}}, {"id": 9, "label": "技术转移转化服务-技术转移工程师-高级-中等", "type": "单选", "difficulty": "中等", "question": "技术项目成本管理中，“固定成本”是指在项目一定范围内不随产量或工作量变化的成本。下列哪项属于技术项目的固定成本？", "answer": "C", "options": {"A": "项目所需原材料采购费用", "B": "技术人员的计件工资", "C": "项目专用设备的租赁费用", "D": "产品检测费用"}}, {"id": 10, "label": "技术转移转化服务-技术转移工程师-高级-中等", "type": "单选", "difficulty": "中等", "question": "政府出台“高新技术企业认定政策”，技术经理人协助企业申报时，需重点准备的核心材料不包括以下哪项？", "answer": "C", "options": {"A": "企业近三年的研发费用专项审计报告", "B": "企业核心技术的专利证书及成果转化证明", "C": "企业员工的社保缴纳明细", "D": "企业高新技术产品的收入证明"}}, {"id": 11, "label": "技术转移转化服务-技术转移工程师-高级-中等", "type": "单选", "difficulty": "中等", "question": "技术团队出现“沟通壁垒”，导致研发环节与生产环节信息脱节，影响技术成果落地。技术经理人应优先采取以下哪项措施解决？", "answer": "B", "options": {"A": "对团队成员进行罚款，警示沟通失误后果", "B": "建立跨环节的定期沟通机制，明确信息传递责任人", "C": "将研发团队与生产团队拆分，减少交叉沟通", "D": "更换生产环节负责人，重新对接研发团队"}}, {"id": 12, "label": "技术转移转化服务-技术转移工程师-高级-中等", "type": "单选", "difficulty": "中等", "question": "专利申请中，“优先权”制度允许申请人在首次申请后一定期限内，就相同主题再次申请专利，其申请日可追溯至首次申请日。发明专利的国内优先权期限为多久？", "answer": "C", "options": {"A": "3个月", "B": "6个月", "C": "12个月", "D": "24个月"}}, {"id": 13, "label": "技术转移转化服务-技术转移工程师-高级-中等", "type": "单选", "difficulty": "中等", "question": "技术评估的“市场法”需找到与被评估技术类似的可比案例。下列哪项不属于选择可比案例的核心条件？", "answer": "C", "options": {"A": "技术所属领域相同", "B": "技术交易时间与评估基准日相近", "C": "技术研发团队的规模相同", "D": "技术交易场景相似"}}, {"id": 14, "label": "技术转移转化服务-技术转移工程师-高级-中等", "type": "单选", "difficulty": "中等", "question": "技术项目风险管理中，风险规避策略适用于以下哪种情况？", "answer": "B", "options": {"A": "风险发生概率低，但损失程度高", "B": "风险发生概率高，且损失程度高，无法通过其他策略控制", "C": "风险发生概率高，但损失程度低", "D": "风险发生概率低，且损失程度低"}}, {"id": 15, "label": "技术转移转化服务-技术转移工程师-高级-简单", "type": "单选", "difficulty": "简单", "question": "技术成果转化的“产业链协同”模式中，技术经理人需协调产业链上下游企业。下列哪项不属于产业链协同的核心目标？", "answer": "C", "options": {"A": "降低技术产业化的成本", "B": "缩短技术从研发到市场的周期", "C": "独占技术的市场份额，限制其他企业参与", "D": "提升技术产品的市场竞争力"}}, {"id": 16, "label": "技术转移转化服务-技术转移工程师-高级-困难", "type": "单选", "difficulty": "困难", "question": "发明的保护期为?", "answer": "B", "options": {"A": "10 年", "B": "20 年", "C": "15 年", "D": "25 年"}}, {"id": 17, "label": "技术转移转化服务-技术转移工程师-高级-中等", "type": "单选", "difficulty": "中等", "question": "实用新型是对下列哪项的形状、构造或者其结合所提出的适于实用的新的技术方案？", "answer": "A", "options": {"A": "产品", "B": "方法", "C": "工艺", "D": "设计"}}, {"id": 18, "label": "技术转移转化服务-技术转移工程师-高级-中等", "type": "单选", "difficulty": "中等", "question": "权利要求书是？", "answer": "B", "options": {"A": "技术文件", "B": "法律文件", "C": "说明文件", "D": "工程文件"}}, {"id": 19, "label": "技术转移转化服务-技术转移工程师-高级-简单", "type": "单选", "difficulty": "简单", "question": "成本法评估国防知识产权时考虑的贬值因素不包括？", "answer": "C", "options": {"A": "经济性贬值", "B": "功能性贬值", "C": "实体性贬值", "D": "关联性贬值"}}, {"id": 20, "label": "技术转移转化服务-技术转移工程师-高级-中等", "type": "单选", "difficulty": "中等", "question": "折现率选取过程中的无风险报酬率一般采用？", "answer": "D", "options": {"A": "存款利率", "B": "贷款利率", "C": "套期利率", "D": "国债利率"}}, {"id": 21, "label": "技术转移转化服务-技术转移工程师-高级-中等", "type": "单选", "difficulty": "中等", "question": "资产评估的工作原则不包括？", "answer": "C", "options": {"A": "独立", "B": "客观性", "C": "全面性", "D": "公正"}}, {"id": 22, "label": "技术转移转化服务-技术转移工程师-高级-中等", "type": "单选", "difficulty": "中等", "question": "著作权的保护期限为？", "answer": "D", "options": {"A": "10 年", "B": "20 年", "C": "30 年", "D": "50 年"}}, {"id": 23, "label": "技术转移转化服务-技术转移工程师-高级-中等", "type": "单选", "difficulty": "中等", "question": "下列哪项不属于专利法规定的专利实施行为？", "answer": "B", "options": {"A": "进口", "B": "出口", "C": "使用", "D": "制造"}}, {"id": 24, "label": "技术转移转化服务-技术转移工程师-高级-中等", "type": "单选", "difficulty": "中等", "question": "成本法的思路符合哪一经济学基础理论？", "answer": "A", "options": {"A": "劳动价值论", "B": "效用价值论", "C": "价值多元论", "D": "社会价值论"}}, {"id": 25, "label": "技术转移转化服务-技术转移工程师-高级-困难", "type": "单选", "difficulty": "困难", "question": "折现率是一个期望的投资报酬率，是投资者在什么一定的情况下，对投资所期望的回报率？", "answer": "D", "options": {"A": "时间", "B": "地点", "C": "目标", "D": "风险"}}, {"id": 26, "label": "技术转移转化服务-技术转移工程师-高级-中等", "type": "单选", "difficulty": "中等", "question": "如何运用知识产权工具培育专利技术价值？", "answer": "A", "options": {"A": "在技术研发过程中开展专利导航，提高研发起点。", "B": "开展专利布局，提高专利保护质量。", "C": "积极加入专利联盟，发挥专利价值。", "D": "及时监控市场动态，防止他人侵犯本单位专利权。"}}, {"id": 27, "label": "技术转移转化服务-技术转移工程师-高级-中等", "type": "单选", "difficulty": "中等", "question": "根据《中国专利奖评奖办法（2023 年修订）》，下列哪项不属于发明专利、实用新型专利的社会效益及发展前景评选指标？", "answer": "D", "options": {"A": "社会效益", "B": "行业影响力", "C": "政策适应性", "D": "专利转化所需成本"}}, {"id": 28, "label": "技术转移转化服务-技术转移工程师-高级-中等", "type": "单选", "difficulty": "中等", "question": "根据《中国专利奖评奖办法（2023 年修订）》，中国专利优秀奖、中国外观设计优秀奖的获奖比例均不超过各类合格项目数的多少？", "answer": "C", "options": {"A": "0.1", "B": "0.2", "C": "0.3", "D": "0.4"}}, {"id": 29, "label": "技术转移转化服务-技术转移工程师-高级-简单", "type": "单选", "difficulty": "简单", "question": "国家知识产权局与世界知识产权组织共同开展中国专利奖评选工作，多久举办一届？", "answer": "B", "options": {"A": "6 个月", "B": "1 年", "C": "3 年", "D": "4 年"}}, {"id": 30, "label": "技术转移转化服务-技术转移工程师-高级-中等", "type": "单选", "difficulty": "中等", "question": "截止2024年12月底，我国发明专利有效量大约为？", "answer": "C", "options": {"A": "200 万件", "B": "300 万件", "C": "400 万件", "D": "500 万件"}}, {"id": 31, "label": "技术转移转化服务-技术转移工程师-高级-中等", "type": "单选", "difficulty": "中等", "question": "中国专利金奖可以从下列哪种类型的专利中评选产生？", "answer": "A", "options": {"A": "发明专利、实用新型专利", "B": "发明专利、外观设计专利", "C": "实用新型专利、外观设计专利", "D": "发明专利、实用新型专利、外观设计专利"}}, {"id": 32, "label": "技术转移转化服务-技术转移工程师-高级-中等", "type": "单选", "difficulty": "中等", "question": "根据《中国专利奖评奖办法（2023年修订）》规定，发明专利、实用新型专利的评价指标中，专利质量、技术先进性2项指标，权重占比分别为？", "answer": "B", "options": {"A": "35%、25%", "B": "25%、25%", "C": "15%、25%", "D": "15%、35%"}}, {"id": 33, "label": "技术转移转化服务-技术转移工程师-高级-中等", "type": "单选", "difficulty": "中等", "question": "中国专利奖评选工作中，社会公众对公示项目有异议时，可以在规定的时间向下列哪个机构提出异议？", "answer": "B", "options": {"A": "评审委员会", "B": "评审办公室", "C": "项目推荐单位", "D": "政府部门"}}, {"id": 34, "label": "技术转移转化服务-技术转移工程师-高级-中等", "type": "单选", "difficulty": "中等", "question": "中国专利奖评选工作中，社会公众对公示项目有异议时，异议处理小组对异议者的身份及有关信息的处理方式是？", "answer": "B", "options": {"A": "向公众公开", "B": "予以保密", "C": "告知项目申报人", "D": "通知项目申报单位"}}, {"id": 35, "label": "技术转移转化服务-技术转移工程师-高级-中等", "type": "单选", "difficulty": "中等", "question": "《国家科学技术奖励条例》第四次修订的公布时间是？", "answer": "B", "options": {"A": "2023 年 5 月 30 日", "B": "2024 年 5 月 30 日", "C": "2020 年 10 月 7 日", "D": "2013 年 7 月 18 日"}}, {"id": 36, "label": "技术转移转化服务-技术转移工程师-高级-中等", "type": "单选", "difficulty": "中等", "question": "若获奖项目的专利权被全部无效，该专利获得的中国专利奖将？", "answer": "B", "options": {"A": "无影响", "B": "伴随专利权无效自动撤销", "C": "重新评审", "D": "继续有效，但是不再公开"}}, {"id": 37, "label": "技术转移转化服务-技术转移工程师-高级-简单", "type": "单选", "difficulty": "简单", "question": "以下哪些技术交易收入不能免征增值税？", "answer": "D", "options": {"A": "技术开发", "B": "技术转让", "C": "技术开发、技术转让和与之相关的技术咨询、技术服务", "D": "技术服务和技术咨询"}}, {"id": 38, "label": "技术转移转化服务-技术转移工程师-高级-中等", "type": "单选", "difficulty": "中等", "question": "以下哪种方法常用于技术价值评估中的收益法范畴？", "answer": "C", "options": {"A": "市场比较法", "B": "成本法", "C": "现金流折现法", "D": "专家打分法"}}, {"id": 39, "label": "技术转移转化服务-技术转移工程师-高级-困难", "type": "单选", "difficulty": "困难", "question": "当评估一项新技术的潜在市场规模时，不应该考虑的因素是？", "answer": "C", "options": {"A": "目标客户群体数量", "B": "竞争对手产品的市场占有率", "C": "新技术的研发成本", "D": "市场的增长趋势"}}, {"id": 40, "label": "技术转移转化服务-技术转移工程师-高级-中等", "type": "单选", "difficulty": "中等", "question": "在技术价值评估中，若一项技术能大幅降低企业的生产成本，这体现了技术的？", "answer": "A", "options": {"A": "经济价值", "B": "社会价值", "C": "生态价值", "D": "文化价值"}}, {"id": 41, "label": "技术转移转化服务-技术转移工程师-高级-中等", "type": "单选", "difficulty": "中等", "question": "以下哪项不是技术价值评估的特点？", "answer": "A", "options": {"A": "确定性", "B": "动态性", "C": "多因素性", "D": "复杂性"}}, {"id": 42, "label": "技术转移转化服务-技术转移工程师-高级-简单", "type": "单选", "difficulty": "简单", "question": "一项技术的价值评估结果会随着时间推移而变化，主要原因不包括？", "answer": "C", "options": {"A": "技术更新换代", "B": "市场需求变化", "C": "评估人员更换", "D": "宏观经济环境改变"}}, {"id": 43, "label": "技术转移转化服务-技术转移工程师-高级-中等", "type": "单选", "difficulty": "中等", "question": "以下属于无形资产的是？", "answer": "B", "options": {"A": "厂房", "B": "专利权", "C": "机器设备", "D": "原材料"}}, {"id": 44, "label": "技术转移转化服务-技术转移工程师-高级-中等", "type": "单选", "difficulty": "中等", "question": "技术资产的确认需要满足的条件之一是？", "answer": "A", "options": {"A": "该技术资产产生的经济利益很可能流入企业", "B": "该技术资产的公允价值能够可靠地计量", "C": "该技术资产的重置成本能够可靠地计量", "D": "该技术资产的使用年限能够可靠地确定"}}, {"id": 45, "label": "技术转移转化服务-技术转移工程师-高级-中等", "type": "单选", "difficulty": "中等", "question": "数据资产的入表依据不包括？", "answer": "C", "options": {"A": "数据资产的可辨认性", "B": "数据资产的可计量性", "C": "数据资产的取得成本", "D": "数据资产的控制性"}}, {"id": 46, "label": "技术转移转化服务-技术转移工程师-高级-中等", "type": "单选", "difficulty": "中等", "question": "以下关于无形资产的表述正确的是？", "answer": "C", "options": {"A": "无形资产没有实物形态，因此不需要进行摊销", "B": "无形资产的摊销方法只能采用直线法", "C": "无形资产的使用寿命有限的，应当进行摊销", "D": "无形资产的使用寿命均为不确定的"}}, {"id": 47, "label": "技术转移转化服务-技术转移工程师-高级-中等", "type": "单选", "difficulty": "中等", "question": "技术资产的计量属性不包括？", "answer": "D", "options": {"A": "历史成本", "B": "公允价值", "C": "重置成本", "D": "名义金额"}}, {"id": 48, "label": "技术转移转化服务-技术转移工程师-高级-中等", "type": "单选", "difficulty": "中等", "question": "数据资产的确认时点一般为？", "answer": "D", "options": {"A": "数据产生时", "B": "数据收集时", "C": "数据整理时", "D": "企业取得对数据的控制时"}}, {"id": 49, "label": "技术转移转化服务-技术转移工程师-高级-困难", "type": "单选", "difficulty": "困难", "question": "以下属于技术资产的是？", "answer": "C", "options": {"A": "商誉", "B": "商标", "C": "专利技术", "D": "土地使用权"}}, {"id": 50, "label": "技术转移转化服务-技术转移工程师-高级-简单", "type": "单选", "difficulty": "简单", "question": "无形资产的入账价值不包括？", "answer": "D", "options": {"A": "购买价款", "B": "相关税费", "C": "使无形资产达到预定用途所发生的专业服务费用", "D": "无形资产在使用过程中的后续支出"}}, {"id": 51, "label": "技术转移转化服务-技术转移工程师-高级-中等", "type": "单选", "difficulty": "中等", "question": "数据资产的计量可以采用的方法是？", "answer": "D", "options": {"A": "成本法", "B": "收益法", "C": "市场法", "D": "以上都可以"}}, {"id": 52, "label": "技术转移转化服务-技术转移工程师-高级-中等", "type": "单选", "difficulty": "中等", "question": "以下关于技术资产的处置表述错误的是？", "answer": "D", "options": {"A": "企业出售技术资产时，应将取得的价款与技术资产账面价值差额计入当期损益", "B": "技术资产报废时，应将其账面价值计入当期损益", "C": "技术资产对外投资时，应按照投资合同或协议约定的价值确定其入账价值", "D": "技术资产的出租收入应计入营业外收入"}}, {"id": 53, "label": "技术转移转化服务-技术转移工程师-高级-中等", "type": "单选", "difficulty": "中等", "question": "中国科技成果转化全面深化期（1988—1998年）的标志性事件是？", "answer": "B", "options": {"A": "邓小平提出 “科学技术是第一生产力”", "B": "《中华人民共和国科学技术进步法》通过", "C": "发布《关于加强技术创新，发展高技术、实现产业化的决定》", "D": "设立 “中小企业板” 实施细则"}}, {"id": 54, "label": "技术转移转化服务-技术转移工程师-高级-简单", "type": "单选", "difficulty": "简单", "question": "科技成果转化的“化学变化”本质是指？", "answer": "B", "options": {"A": "技术从一个主体转移到另一个主体", "B": "技术形态的质变和系统化创新过程", "C": "技术的地理空间位置转移", "D": "技术所有权直接转让"}}, {"id": 55, "label": "技术转移转化服务-技术转移工程师-高级-简单", "type": "单选", "difficulty": "简单", "question": "中国科技成果转化面临的体制机制障碍中，“工资总额限制”属于？", "answer": "A", "options": {"A": "政策协同性与执行断层", "B": "科研导向偏离市场", "C": "估值评价体系冲突", "D": "风险管控标准割裂"}}, {"id": 56, "label": "技术转移转化服务-技术转移工程师-高级-中等", "type": "单选", "difficulty": "中等", "question": "德什潘德中心（MIT）的核心目标是？", "answer": "B", "options": {"A": "资助基础理论研究", "B": "将实验室技术转化为市场产品或企业", "C": "组织国际学术会议", "D": "提供学生奖学金"}}, {"id": 57, "label": "技术转移转化服务-技术转移工程师-高级-中等", "type": "单选", "difficulty": "中等", "question": "技术资产的 “时效性” 特征是指？", "answer": "B", "options": {"A": "技术资产的价值与成本无关", "B": "技术资产的垄断性随时间消失", "C": "技术资产交易过程复杂", "D": "技术资产需依赖载体展现"}}, {"id": 58, "label": "技术转移转化服务-技术转移工程师-高级-简单", "type": "单选", "difficulty": "简单", "question": "技术经理人的职业身份被正式纳入国家职业分类是在？", "answer": "C", "options": {"A": "1997 年", "B": "2017 年", "C": "2022 年", "D": "2024 年"}}, {"id": 59, "label": "技术转移转化服务-技术转移工程师-高级-中等", "type": "单选", "difficulty": "中等", "question": "科技成果转化“从1到10”的比喻对应的是？", "answer": "C", "options": {"A": "基础研究突破", "B": "科技成果相关专利授权", "C": "科技成果产业化", "D": "成果所属公司上市"}}, {"id": 60, "label": "技术转移转化服务-技术转移工程师-高级-中等", "type": "单选", "difficulty": "中等", "question": "根据《中华人民共和国促进科技成果转化法》，科技成果转化收益中，科研团队获得的奖励比例最低不得低于多少？", "answer": "B", "options": {"A": "0.1", "B": "0.5", "C": "0.3", "D": "0.7"}}, {"id": 61, "label": "技术转移转化服务-技术转移工程师-高级-困难", "type": "单选", "difficulty": "困难", "question": "技术经理人开展专利价值评估时，“专利在市场竞争中的垄断能力”对应的评估维度是？", "answer": "C", "options": {"A": "技术创新性", "B": "法律稳定性", "C": "市场竞争力", "D": "维护成本"}}, {"id": 62, "label": "技术转移转化服务-技术转移工程师-高级-中等", "type": "单选", "difficulty": "中等", "question": "下列哪种合同不属于技术合同的法定类型？", "answer": "D", "options": {"A": "技术开发合同", "B": "技术转让合同", "C": "技术咨询合同", "D": "设备采购合同"}}, {"id": 63, "label": "技术转移转化服务-技术转移工程师-高级-中等", "type": "单选", "difficulty": "中等", "question": "根据《中华人民共和国专利法》，发明专利的保护期限自何时起计算？", "answer": "A", "options": {"A": "申请日", "B": "授权公告日", "C": "专利证书发放日", "D": "技术研发完成日"}}, {"id": 64, "label": "技术转移转化服务-技术转移工程师-高级-中等", "type": "单选", "difficulty": "中等", "question": "科技型中小企业认定中，研发费用占营业收入的比例要求，针对营业收入5000万元以下的企业是不低于多少？", "answer": "B", "options": {"A": "0.01", "B": "0.05", "C": "0.03", "D": "0.07"}}, {"id": 65, "label": "技术转移转化服务-技术转移工程师-高级-简单", "type": "单选", "difficulty": "简单", "question": "技术经理人在“技术需求挖掘”环节，首要工作是？", "answer": "A", "options": {"A": "调研企业实际生产痛点", "B": "筛选专利数据库", "C": "签订技术服务合同", "D": "申请政府补贴"}}, {"id": 66, "label": "技术转移转化服务-技术转移工程师-高级-中等", "type": "单选", "difficulty": "中等", "question": "技术合同认定登记的核心目的是？", "answer": "C", "options": {"A": "确认技术经理人的佣金比例", "B": "审核技术成果的创新性", "C": "享受税收优惠等政策支持", "D": "公示技术成果权属"}}, {"id": 67, "label": "技术转移转化服务-技术转移工程师-高级-中等", "type": "单选", "difficulty": "中等", "question": "下列哪种情形属于“不视为侵犯专利权”的法定情形？", "answer": "D", "options": {"A": "未经许可销售专利产品", "B": "为生产经营目的制造专利产品", "C": "进口专利产品用于商业用途", "D": "为科学研究使用专利技术"}}, {"id": 68, "label": "技术转移转化服务-技术转移工程师-高级-简单", "type": "单选", "difficulty": "简单", "question": "高价值专利培育的核心目标是？", "answer": "B", "options": {"A": "增加专利申请数量", "B": "提升专利的市场应用价值", "C": "降低专利维护成本", "D": "缩短专利授权周期"}}, {"id": 69, "label": "技术转移转化服务-技术转移工程师-高级-中等", "type": "单选", "difficulty": "中等", "question": "技术转让合同中，下列哪项条款是必须明确约定的？", "answer": "A", "options": {"A": "技术成果的权属状况", "B": "技术经理人的从业年限", "C": "技术研发的原始数据", "D": "企业的股东结构"}}, {"id": 70, "label": "技术转移转化服务-技术转移工程师-高级-中等", "type": "单选", "difficulty": "中等", "question": "政府科技项目申报中，技术经理人协助企业编写申报材料时，首要关注的是？", "answer": "C", "options": {"A": "材料篇幅长度", "B": "企业的成立时间", "C": "申报内容与政策要求的匹配度", "D": "技术成果的获奖情况"}}, {"id": 71, "label": "技术转移转化服务-技术转移工程师-高级-困难", "type": "单选", "difficulty": "困难", "question": "下列哪种评估方法不适用于专利价值评估？", "answer": "D", "options": {"A": "收益法", "B": "市场法", "C": "成本法", "D": "市盈率法"}}, {"id": 72, "label": "技术转移转化服务-技术转移工程师-高级-中等", "type": "单选", "difficulty": "中等", "question": "科技成果转化“死亡之谷”指的是哪个阶段的困境？", "answer": "B", "options": {"A": "技术研发阶段", "B": "实验室成果到产业化阶段", "C": "产业化到市场化阶段", "D": "市场化到规模化阶段"}}, {"id": 73, "label": "技术转移转化服务-技术转移工程师-高级-中等", "type": "单选", "difficulty": "中等", "question": "根据《技术转移服务规范》，技术经理人应具备的核心能力不包括？", "answer": "A", "options": {"A": "企业上市辅导能力", "B": "知识产权管理能力", "C": "技术评估能力", "D": "沟通协调能力"}}, {"id": 74, "label": "技术转移转化服务-技术转移工程师-高级-中等", "type": "单选", "difficulty": "中等", "question": "技术咨询合同的服务标的是？", "answer": "C", "options": {"A": "具体的技术成果", "B": "设备的安装调试", "C": "技术方案的咨询意见", "D": "专利的申请代理"}}, {"id": 75, "label": "技术转移转化服务-技术转移工程师-高级-中等", "type": "单选", "difficulty": "中等", "question": "科技成果转化收益分配中，应优先保障的是？", "answer": "B", "options": {"A": "政府财政返还", "B": "科研团队的奖励", "C": "技术经理人的佣金", "D": "企业的运营成本"}}, {"id": 76, "label": "技术转移转化服务-技术转移工程师-高级-简单", "type": "单选", "difficulty": "简单", "question": "下列哪种企业可以享受研发费用加计扣除政策？", "answer": "A", "options": {"A": "科技型中小企业", "B": "个体工商户", "C": "行政事业单位", "D": "非营利组织"}}, {"id": 77, "label": "技术转移转化服务-技术转移工程师-高级-中等", "type": "单选", "difficulty": "中等", "question": "专利侵权纠纷解决的途径不包括？", "answer": "D", "options": {"A": "协商", "B": "行政处理", "C": "诉讼", "D": "行业协会强制调解"}}, {"id": 78, "label": "技术转移转化服务-技术转移工程师-高级-中等", "type": "单选", "difficulty": "中等", "question": "技术经理人在“项目孵化”环节的核心工作是？", "answer": "C", "options": {"A": "直接投资孵化项目", "B": "制定企业战略规划", "C": "对接场地与投融资资源", "D": "负责产品的生产销售"}}, {"id": 79, "label": "技术转移转化服务-技术转移工程师-高级-中等", "type": "单选", "difficulty": "中等", "question": "下列哪种技术不属于“军民两用技术”的典型类别？", "answer": "A", "options": {"A": "民用服装纺织技术", "B": "卫星导航技术", "C": "特种材料技术", "D": "无人机技术"}}, {"id": 80, "label": "技术转移转化服务-技术转移工程师-高级-中等", "type": "单选", "difficulty": "中等", "question": "技术合同无效的情形是？", "answer": "B", "options": {"A": "合同履行期限过长", "B": "违反法律、行政法规强制性规定", "C": "技术成果未获得专利授权", "D": "技术经理人未参与签订"}}, {"id": 81, "label": "技术转移转化服务-技术转移工程师-高级-中等", "type": "单选", "difficulty": "中等", "question": "科技成果转化服务平台的核心功能是？", "answer": "D", "options": {"A": "直接审批技术项目", "B": "发放专利证书", "C": "制定行业标准", "D": "匹配技术供需信息"}}, {"id": 82, "label": "技术转移转化服务-技术转移工程师-高级-困难", "type": "单选", "difficulty": "困难", "question": "根据《中华人民共和国专利法》，外观设计专利的保护期限为多少年？", "answer": "C", "options": {"A": "10年", "B": "15年", "C": "20年", "D": "5年"}}, {"id": 83, "label": "技术转移转化服务-技术转移工程师-高级-中等", "type": "单选", "difficulty": "中等", "question": "技术经理人职业伦理规范中，首要原则是？", "answer": "A", "options": {"A": "诚实守信", "B": "追求高佣金", "C": "优先服务大企业", "D": "快速完成项目"}}, {"id": 84, "label": "技术转移转化服务-技术转移工程师-高级-中等", "type": "单选", "difficulty": "中等", "question": "科技成果转化可行性分析中，首要分析的是？", "answer": "B", "options": {"A": "市场规模大小", "B": "技术成熟度", "C": "政策支持力度", "D": "投资回报周期"}}, {"id": 85, "label": "技术转移转化服务-技术转移工程师-高级-中等", "type": "单选", "difficulty": "中等", "question": "下列哪种费用不属于研发费用加计扣除的范围？", "answer": "D", "options": {"A": "研发人员薪酬", "B": "研发设备购置费用", "C": "研发材料费用", "D": "企业行政办公费用"}}, {"id": 86, "label": "技术转移转化服务-技术转移工程师-高级-简单", "type": "单选", "difficulty": "简单", "question": "技术许可合同中，“普通许可”的含义是？", "answer": "C", "options": {"A": "被许可方独占使用技术", "B": "许可方不得再许可他人使用", "C": "许可方可自行使用且许可他人使用", "D": "仅许可方使用技术"}}, {"id": 87, "label": "技术转移转化服务-技术转移工程师-高级-中等", "type": "单选", "difficulty": "中等", "question": "国防科技成果“军转民”的首要前提是？", "answer": "A", "options": {"A": "完成涉密成果解密审批", "B": "获得外资企业投资", "C": "放弃知识产权归属", "D": "降低技术标准"}}, {"id": 88, "label": "技术转移转化服务-技术转移工程师-高级-中等", "type": "单选", "difficulty": "中等", "question": "技术经理人开展知识产权尽职调查时，首要核查的是？", "answer": "B", "options": {"A": "技术成果的研发投入", "B": "知识产权的有效性与权属", "C": "技术团队的规模", "D": "企业的营收情况"}}, {"id": 89, "label": "技术转移转化服务-技术转移工程师-高级-中等", "type": "单选", "difficulty": "中等", "question": "下列哪种不属于技术开发合同的类型？", "answer": "D", "options": {"A": "委托开发合同", "B": "合作开发合同", "C": "技术秘密开发合同", "D": "专利实施许可合同"}}, {"id": 90, "label": "技术转移转化服务-技术转移工程师-高级-中等", "type": "单选", "difficulty": "中等", "question": "科技成果转化的主要方式不包括？", "answer": "A", "options": {"A": "技术成果仅用于基础研究", "B": "技术转让", "C": "技术许可", "D": "技术入股"}}, {"id": 91, "label": "技术转移转化服务-技术转移工程师-高级-中等", "type": "单选", "difficulty": "中等", "question": "根据《技术转移服务规范》，技术经理人职业能力等级认定的核心牵头机构是？", "answer": "A", "options": {"A": "工业和信息化部人才交流中心", "B": "地方科技局", "C": "行业协会", "D": "高校科研处"}}, {"id": 92, "label": "技术转移转化服务-技术转移工程师-高级-简单", "type": "单选", "difficulty": "简单", "question": "外观设计专利获得授权的核心条件不包括下列哪项？", "answer": "A", "options": {"A": "新颖性", "B": "实用性", "C": "富有美感", "D": "技术创新性"}}, {"id": 93, "label": "技术转移转化服务-技术转移工程师-高级-困难", "type": "单选", "difficulty": "困难", "question": "委托开发合同中，研发失败的风险责任约定不明确时，应如何承担？", "answer": "A", "options": {"A": "仅由委托方承担", "B": "由委托方与研究开发方合理分担", "C": "仅由研究开发方承担", "D": "由技术经理人承担"}}, {"id": 94, "label": "技术转移转化服务-技术转移工程师-高级-中等", "type": "单选", "difficulty": "中等", "question": "科技成果转化中，“技术入股”时股权比例确定的核心依据是？", "answer": "A", "options": {"A": "技术开发的时间成本", "B": "研发团队人数", "C": "技术资产评估价值", "D": "企业现有注册资本"}}, {"id": 95, "label": "技术转移转化服务-技术转移工程师-高级-中等", "type": "单选", "difficulty": "中等", "question": "根据《中华人民共和国专利法》，专利侵权纠纷的诉讼时效为自权利人知道或应当知道侵权行为之日起多久？", "answer": "A", "options": {"A": "1年", "B": "2年", "C": "4年", "D": "3年"}}, {"id": 96, "label": "技术转移转化服务-技术转移工程师-高级-简单", "type": "单选", "difficulty": "简单", "question": "科技型中小企业享受研发费用加计扣除政策时，加计扣除比例为实际发生额的多少？", "answer": "A", "options": {"A": "1.75", "B": "1.5", "C": "2", "D": "1.25"}}, {"id": 97, "label": "技术转移转化服务-技术转移工程师-高级-中等", "type": "单选", "difficulty": "中等", "question": "技术经理人开展“技术成果尽职调查”时，首要核查的文件是？", "answer": "A", "options": {"A": "技术研发日志", "B": "知识产权权属证明", "C": "企业财务报表", "D": "研发人员劳动合同"}}, {"id": 98, "label": "技术转移转化服务-技术转移工程师-高级-中等", "type": "单选", "difficulty": "中等", "question": "下列哪种技术合同需向科技主管部门办理备案手续？", "answer": "A", "options": {"A": "技术咨询合同", "B": "技术服务合同", "C": "技术转让合同", "D": "技术开发合同"}}, {"id": 99, "label": "技术转移转化服务-技术转移工程师-高级-中等", "type": "单选", "difficulty": "中等", "question": "高价值专利评价指标中，“专利同族数量”主要反映专利的哪项属性？", "answer": "A", "options": {"A": "国际保护范围", "B": "技术成熟度", "C": "市场应用率", "D": "维护成本"}}, {"id": 100, "label": "技术转移转化服务-技术转移工程师-高级-简单", "type": "单选", "difficulty": "简单", "question": "政府设立的科技成果转化引导基金，其主要运作方式是？", "answer": "A", "options": {"A": "直接投资企业", "B": "参股设立子基金", "C": "全额资助科研项目", "D": "发放无息贷款"}}, {"id": 101, "label": "技术转移转化服务-技术转移工程师-高级-中等", "type": "单选", "difficulty": "中等", "question": "技术许可合同中，“排他许可”与“普通许可”的核心区别是？", "answer": "A", "options": {"A": "许可费用高低", "B": "许可期限长短", "C": "技术适用范围", "D": "许可方是否保留使用权"}}, {"id": 102, "label": "技术转移转化服务-技术转移工程师-高级-困难", "type": "单选", "difficulty": "困难", "question": "科技成果转化“概念验证”阶段的核心目的是？", "answer": "A", "options": {"A": "完成技术研发", "B": "签订转化合同", "C": "验证技术商业化可行性", "D": "申请专利保护"}}, {"id": 103, "label": "技术转移转化服务-技术转移工程师-高级-中等", "type": "单选", "difficulty": "中等", "question": "根据《中华人民共和国促进科技成果转化法》，国有企业科技成果转化收益上缴国库的比例是？", "answer": "A", "options": {"A": "无需上缴", "B": "10%—20%", "C": "30%—50%", "D": "50%以上"}}, {"id": 104, "label": "技术转移转化服务-技术转移工程师-高级-中等", "type": "单选", "difficulty": "中等", "question": "下列哪种情形会导致专利权终止？", "answer": "A", "options": {"A": "专利申请被驳回", "B": "未按规定缴纳年费", "C": "专利技术被公开", "D": "他人提出无效宣告请求"}}, {"id": 105, "label": "技术转移转化服务-技术转移工程师-高级-简单", "type": "单选", "difficulty": "简单", "question": "技术经理人协助企业申报“专精特新”中小企业时，首要满足的条件是？", "answer": "A", "options": {"A": "企业成立年限5年以上", "B": "年营收1亿元以上", "C": "聚焦细分市场、主营业务突出", "D": "拥有专利10项以上"}}, {"id": 106, "label": "技术转移转化服务-技术转移工程师-高级-中等", "type": "单选", "difficulty": "中等", "question": "技术服务合同中，服务方的核心义务是？", "answer": "A", "options": {"A": "提供技术成果所有权", "B": "承担企业经营风险", "C": "保证技术达到行业领先水平", "D": "提供约定的技术服务并解决问题"}}, {"id": 107, "label": "技术转移转化服务-技术转移工程师-高级-中等", "type": "单选", "difficulty": "中等", "question": "国防科技成果“民参军”的首要准入条件是？", "answer": "A", "options": {"A": "符合武器装备科研生产许可要求", "B": "企业为国有企业", "C": "技术来自高校科研院所", "D": "拥有军工背景股东"}}, {"id": 108, "label": "技术转移转化服务-技术转移工程师-高级-中等", "type": "单选", "difficulty": "中等", "question": "专利价值评估中，“收益法”的核心参数是？", "answer": "A", "options": {"A": "专利申请成本", "B": "未来预期收益", "C": "专利文件页数", "D": "研发人员薪酬"}}, {"id": 109, "label": "技术转移转化服务-技术转移工程师-高级-中等", "type": "单选", "difficulty": "中等", "question": "技术转移服务平台中，“技术成果展示厅”的核心功能是？", "answer": "A", "options": {"A": "在线签订技术合同", "B": "开展专利侵权调解", "C": "直观呈现技术应用场景", "D": "审批技术转移项目"}}, {"id": 110, "label": "技术转移转化服务-技术转移工程师-高级-简单", "type": "单选", "difficulty": "简单", "question": "根据《中华人民共和国民法典》，技术合同纠纷的诉讼管辖法院是？", "answer": "A", "options": {"A": "原告所在地法院", "B": "技术经理人所在地法院", "C": "政府科技主管部门所在地法院", "D": "合同履行地或被告住所地法院"}}, {"id": 111, "label": "技术转移转化服务-技术转移工程师-高级-中等", "type": "单选", "difficulty": "中等", "question": "科技型企业研发费用加计扣除申报的截止时间是？", "answer": "A", "options": {"A": "年度企业所得税汇算清缴时", "B": "研发项目结束后30日内", "C": "每年12月31日前", "D": "获得研发资金后15日内"}}, {"id": 112, "label": "技术转移转化服务-技术转移工程师-高级-中等", "type": "单选", "difficulty": "中等", "question": "下列哪种不属于高价值专利的典型应用场景？", "answer": "A", "options": {"A": "支撑企业核心产品", "B": "仅用于学术论文引用", "C": "构建行业技术壁垒", "D": "参与国际标准制定"}}, {"id": 113, "label": "技术转移转化服务-技术转移工程师-高级-中等", "type": "单选", "difficulty": "中等", "question": "技术转让合同履行中，受让方发现技术存在缺陷，应首先采取的措施是？", "answer": "A", "options": {"A": "立即终止合同", "B": "向法院提起诉讼", "C": "通知转让方并要求整改", "D": "自行修改技术方案"}}, {"id": 114, "label": "技术转移转化服务-技术转移工程师-高级-中等", "type": "单选", "difficulty": "中等", "question": "政府科技项目验收时，技术经理人协助准备的核心材料是？", "answer": "A", "options": {"A": "项目经费发票", "B": "企业营业执照", "C": "研发人员社保记录", "D": "项目成果报告及证明材料"}}, {"id": 115, "label": "技术转移转化服务-技术转移工程师-高级-中等", "type": "单选", "difficulty": "中等", "question": "专利“优先权”的核心作用是？", "answer": "A", "options": {"A": "避免在其他国家申请时丧失新颖性", "B": "缩短专利授权周期", "C": "降低专利申请费用", "D": "扩大专利保护范围"}}, {"id": 116, "label": "技术转移转化服务-技术转移工程师-高级-中等", "type": "单选", "difficulty": "中等", "question": "技术经理人职业伦理中，“保密义务”的期限应持续至？", "answer": "A", "options": {"A": "服务合同到期日", "B": "保密信息公开或失效日", "C": "技术成果转化完成日", "D": "服务费用结清日"}}, {"id": 117, "label": "技术转移转化服务-技术转移工程师-高级-简单", "type": "单选", "difficulty": "简单", "question": "科技成果转化收益分配中，“职务科技成果”的判断依据是？", "answer": "A", "options": {"A": "技术研发在工作时间外完成", "B": "技术成果未申请专利", "C": "利用单位物质技术条件研发", "D": "研发人员为兼职人员"}}, {"id": 118, "label": "技术转移转化服务-技术转移工程师-高级-困难", "type": "单选", "difficulty": "困难", "question": "下列哪种技术合同无需约定“技术成果验收标准”？", "answer": "A", "options": {"A": "技术咨询合同", "B": "技术开发合同", "C": "技术转让合同", "D": "技术服务合同"}}, {"id": 119, "label": "技术转移转化服务-技术转移工程师-高级-中等", "type": "单选", "difficulty": "中等", "question": "科技型中小企业认定中，“科技人员”的定义是指？", "answer": "A", "options": {"A": "仅指研发人员", "B": "学历为本科以上的员工", "C": "企业中层以上管理人员", "D": "直接从事研发和相关技术创新活动的人员"}}, {"id": 120, "label": "技术转移转化服务-技术转移工程师-高级-中等", "type": "单选", "difficulty": "中等", "question": "技术经理人开展“技术供需匹配”时，首要考虑的因素是？", "answer": "A", "options": {"A": "技术提供方的知名度", "B": "技术与需求的匹配度", "C": "技术许可费用高低", "D": "技术经理人佣金比例"}}, {"id": 121, "label": "技术转移转化服务-技术转移工程师-高级-中等", "type": "单选", "difficulty": "中等", "question": "根据《企业国有资产交易监督管理办法》，以下哪类企业不属于 “国有及国有控股企业、国有实际控制企业” 范畴？", "answer": "C", "options": {"A": "政府部门出资设立的国有独资公司", "B": "国有独资企业直接持股 60% 的子企业", "C": "政府部门间接持股 40% 且为第一大股东，但无法通过协议安排实际支配的企业", "D": "国有控股企业对外出资持股 55% 的子企业"}}, {"id": 122, "label": "技术转移转化服务-技术转移工程师-高级-中等", "type": "单选", "difficulty": "中等", "question": "国有企业进行科技成果转让时，是否需要进行资产评估？", "answer": "B", "options": {"A": "不需要，可自主决定定价方式", "B": "需要，依据《企业国有资产评估管理暂行办法》", "C": "仅需内部定价，无需评估", "D": "只有转让给非国有单位时才需要评估"}}, {"id": 123, "label": "技术转移转化服务-技术转移工程师-高级-中等", "type": "单选", "difficulty": "中等", "question": "国家设立的研究开发机构将其持有的科技成果转让给国有全资企业时，关于资产评估的要求是？", "answer": "B", "options": {"A": "必须进行资产评估", "B": "可以不进行资产评估", "C": "需经国资委批准后可免于评估", "D": "需通过拍卖方式确定价格，无需评估"}}, {"id": 124, "label": "技术转移转化服务-技术转移工程师-高级-中等", "type": "单选", "difficulty": "中等", "question": "企业国有产权转让基本流程中，在 “发布转让信息 / 预披露” 之前需要完成的步骤是？", "answer": "B", "options": {"A": "登记受让意向", "B": "审计、评估、出具法律意见", "C": "组织交易签约", "D": "出具交易凭证"}}, {"id": 125, "label": "技术转移转化服务-技术转移工程师-高级-中等", "type": "单选", "difficulty": "中等", "question": "国有企业科技成果作价入股流程中，在 “签署出资协议、章程、技术合同” 之后，首先需要完成的步骤是？", "answer": "B", "options": {"A": "工商登记", "B": "技术合同登记认定", "C": "科技成果权属转移", "D": "财务入账"}}, {"id": 126, "label": "技术转移转化服务-技术转移工程师-高级-困难", "type": "单选", "difficulty": "困难", "question": "国防科技成果转化政策体系的法治化阶段是？", "answer": "C", "options": {"A": "1978—1990年", "B": "1991—2010年", "C": "2015—2020年", "D": "2021年至今"}}, {"id": 127, "label": "技术转移转化服务-技术转移工程师-高级-中等", "type": "单选", "difficulty": "中等", "question": "国防科技成果转化中，涉密成果转化的核心要求是？", "answer": "B", "options": {"A": "直接向合作方披露成果信息", "B": "经原定密单位解密后方可转化", "C": "仅需签订保密协议即可转化", "D": "由转化实施单位自行决定解密与否"}}, {"id": 128, "label": "技术转移转化服务-技术转移工程师-高级-中等", "type": "单选", "difficulty": "中等", "question": "利用国防经费进行科研活动所产生的发明创造，在不损害国防安全和利益的前提下，其国防专利申请权归属于？", "answer": "B", "options": {"A": "国家", "B": "完成单位或者个人", "C": "军方", "D": "国防科工局"}}, {"id": 129, "label": "技术转移转化服务-技术转移工程师-高级-中等", "type": "单选", "difficulty": "中等", "question": "国家设立的研究开发机构、高等院校报送科技成果转化年度报告的截止日期是每年的？", "answer": "A", "options": {"A": "3月30日前", "B": "4月30日前", "C": "5月30日前", "D": "6月30日前"}}, {"id": 130, "label": "技术转移转化服务-技术转移工程师-高级-困难", "type": "单选", "difficulty": "困难", "question": "2024 年高校院所科技成果转化合同中，占比最高的转化方式是？", "answer": "D", "options": {"A": "转让", "B": "许可", "C": "作价投资", "D": "技术开发、咨询、服务"}}, {"id": 131, "label": "技术转移转化服务-技术转移工程师-高级-中等", "type": "单选", "difficulty": "中等", "question": "中央企业及其子企业发生知识产权、科技成果等资产转让等经济行为时，定价的参考依据优先为？", "answer": "C", "options": {"A": "账面价值", "B": "历史投入成本", "C": "评估或估值结果", "D": "双方协商价格"}}, {"id": 132, "label": "技术转移转化服务-技术转移工程师-高级-中等", "type": "单选", "difficulty": "中等", "question": "采用 “收益分成” 模式的技术交易，其成功率比 “一次性买断” 模式高多少？", "answer": "C", "options": {"A": "0.2", "B": "0.3", "C": "0.4", "D": "0.5"}}, {"id": 133, "label": "技术转移转化服务-技术转移工程师-高级-中等", "type": "单选", "difficulty": "中等", "question": "技术成熟度等级中，“实际系统完成并通过实际验证” 对应的等级是？", "answer": "C", "options": {"A": "第6级（正样级）", "B": "第7级（环境级）", "C": "第8级（产品级）", "D": "第9级（系统级）"}}, {"id": 134, "label": "技术转移转化服务-技术转移工程师-高级-简单", "type": "单选", "difficulty": "简单", "question": "科技成果评估中，技术交易类（如技术转让、许可）的必评指标不包括？", "answer": "D", "options": {"A": "技术创新度", "B": "知识产权情况", "C": "社会与文化价值", "D": "团队情况"}}, {"id": 135, "label": "技术转移转化服务-技术转移工程师-高级-中等", "type": "单选", "difficulty": "中等", "question": "根据 GB/T 44731-2024《科技成果评估规范》，技术开发和产业化成果的评估核心维度是？", "answer": "C", "options": {"A": "科学价值", "B": "技术价值", "C": "经济价值", "D": "社会与文化价值"}}, {"id": 136, "label": "技术转移转化服务-技术转移工程师-高级-中等", "type": "单选", "difficulty": "中等", "question": "技术项目启动阶段，首要任务是？", "answer": "B", "options": {"A": "制定详细进度计划", "B": "明确项目目标、范围及技术边界", "C": "组建项目执行团队", "D": "申请项目研发经费"}}, {"id": 137, "label": "技术转移转化服务-技术转移工程师-高级-中等", "type": "单选", "difficulty": "中等", "question": "技术经理人发现项目进度滞后、核心技术难题未突破，应优先采取？", "answer": "B", "options": {"A": "立即调整项目范围，删减未完成的技术模块", "B": "组织技术专家复盘难题，制定专项攻关方案，同步优化进度计划", "C": "更换项目负责人，重新组建项目团队", "D": "暂停项目，等待市场环境变化后再重启"}}, {"id": 138, "label": "技术转移转化服务-技术转移工程师-高级-中等", "type": "单选", "difficulty": "中等", "question": "技术项目风险管理的核心环节是？", "answer": "B", "options": {"A": "风险发生后的补救措施制定", "B": "风险识别、评估、应对与监控", "C": "仅关注技术风险，忽略市场风险", "D": "风险规避方案一次性制定"}}, {"id": 139, "label": "技术转移转化服务-技术转移工程师-高级-中等", "type": "单选", "difficulty": "中等", "question": "技术项目关键路径指的是？", "answer": "A", "options": {"A": "决定项目最短完成时间的任务序列", "B": "耗时最短的任务序列", "C": "技术难度最高的任务序列", "D": "资源投入最多的任务序列"}}, {"id": 140, "label": "技术转移转化服务-技术转移工程师-高级-中等", "type": "单选", "difficulty": "中等", "question": "技术经理人监控项目进度最常用工具是？", "answer": "C", "options": {"A": "思维导图", "B": "流程图", "C": "甘特图", "D": "组织结构图"}}, {"id": 141, "label": "技术转移转化服务-技术转移工程师-高级-中等", "type": "单选", "difficulty": "中等", "question": "技术项目出现重大技术偏差且调整成本过高时，优先？", "answer": "D", "options": {"A": "强行推进忽略偏差", "B": "隐瞒问题等待上级发现", "C": "更换技术方案立即重启", "D": "组织评审，评估是否终止或转型"}}, {"id": 142, "label": "技术转移转化服务-技术转移工程师-高级-中等", "type": "单选", "difficulty": "中等", "question": "技术项目范围管理核心目的是？", "answer": "C", "options": {"A": "尽可能扩大项目范围提升成果价值", "B": "频繁变更范围适应市场变化", "C": "严格控制范围蔓延，确保聚焦核心目标", "D": "减少范围定义提高执行灵活性"}}, {"id": 143, "label": "技术转移转化服务-技术转移工程师-高级-中等", "type": "单选", "difficulty": "中等", "question": "跨部门技术协作出现沟通壁垒，优先采用？", "answer": "D", "options": {"A": "书面邮件通知", "B": "私下单独沟通", "C": "仅依靠项目负责人传话", "D": "定期专项技术协调会"}}, {"id": 144, "label": "技术转移转化服务-技术转移工程师-高级-中等", "type": "单选", "difficulty": "中等", "question": "技术项目验收核心依据是？", "answer": "B", "options": {"A": "项目团队自我总结", "B": "合同约定的技术指标、验收标准及成果交付物", "C": "市场反馈情况", "D": "上级领导主观评价"}}, {"id": 145, "label": "技术转移转化服务-技术转移工程师-高级-中等", "type": "单选", "difficulty": "中等", "question": "技术项目资源分配核心原则是？", "answer": "C", "options": {"A": "平均分配资源避免团队矛盾", "B": "优先分配给核心团队成员", "C": "优先保障关键技术任务与关键路径", "D": "按申请顺序分配资源"}}, {"id": 146, "label": "技术转移转化服务-技术转移工程师-高级-简单", "type": "单选", "difficulty": "简单", "question": "技术转移核心目的是？", "answer": "B", "options": {"A": "单纯推广技术提升知名度", "B": "推动技术商业化，实现价值落地", "C": "完成政府政策要求", "D": "单纯展示技术实力"}}, {"id": 147, "label": "技术转移转化服务-技术转移工程师-高级-中等", "type": "单选", "difficulty": "中等", "question": "技术转让合同核心特征是？", "answer": "D", "options": {"A": "仅转让技术使用权", "B": "双方共同研发技术", "C": "提供技术咨询服务", "D": "转让技术所有权"}}, {"id": 148, "label": "技术转移转化服务-技术转移工程师-高级-中等", "type": "单选", "difficulty": "中等", "question": "技术入股最主要的风险是？", "answer": "D", "options": {"A": "仅技术无法落地", "B": "仅合作方违约", "C": "仅估值过高引发股权纠纷", "D": "以上都是"}}, {"id": 149, "label": "技术转移转化服务-技术转移工程师-高级-困难", "type": "单选", "difficulty": "困难", "question": "科技成果转化核心障碍不包括？", "answer": "C", "options": {"A": "技术成熟度偏低", "B": "供需信息不对称", "C": "转化资金充足", "D": "知识产权纠纷"}}, {"id": 150, "label": "技术转移转化服务-技术转移工程师-高级-中等", "type": "单选", "difficulty": "中等", "question": "对高风险高回报技术项目，技术经理人应？", "answer": "B", "options": {"A": "坚决拒绝", "B": "谨慎评估，小范围试点推进", "C": "全力投入", "D": "交由他人决策"}}, {"id": 151, "label": "技术转移转化服务-技术转移工程师-高级-中等", "type": "单选", "difficulty": "中等", "question": "技术尽职调查核心内容不包括？", "answer": "D", "options": {"A": "知识产权状态", "B": "技术成熟度", "C": "市场前景", "D": "技术团队家庭背景"}}, {"id": 152, "label": "技术转移转化服务-技术转移工程师-高级-中等", "type": "单选", "difficulty": "中等", "question": "技术转移中技术评估核心维度是？", "answer": "A", "options": {"A": "技术先进性、成熟度、市场价值", "B": "技术研发成本", "C": "技术研发周期", "D": "技术团队规模"}}, {"id": 153, "label": "技术转移转化服务-技术转移工程师-高级-中等", "type": "单选", "difficulty": "中等", "question": "产学研共建研发机构核心优势是？", "answer": "B", "options": {"A": "降低合作成本", "B": "长期稳定协同，加速成果转化", "C": "快速获取专利", "D": "无需承担风险"}}, {"id": 154, "label": "技术转移转化服务-技术转移工程师-高级-简单", "type": "单选", "difficulty": "简单", "question": "技术秘密与专利核心区别是？", "answer": "A", "options": {"A": "技术秘密保护期限更长，无需公开", "B": "专利保护范围更广", "C": "技术秘密可随意公开", "D": "专利无需申请即可保护"}}, {"id": 155, "label": "技术转移转化服务-技术转移工程师-高级-中等", "type": "单选", "difficulty": "中等", "question": "成果转化中中试基地核心作用是？", "answer": "C", "options": {"A": "办公场所", "B": "产品销售", "C": "验证技术规模化可行性，衔接实验室与量产", "D": "技术培训"}}, {"id": 156, "label": "技术转移转化服务-技术转移工程师-高级-中等", "type": "单选", "difficulty": "中等", "question": "技术转移服务机构核心作用是？", "answer": "B", "options": {"A": "仅提供信息发布", "B": "对接供需，提供评估、谈判、合规全流程服务", "C": "直接投资技术", "D": "直接研发技术"}}, {"id": 157, "label": "技术转移转化服务-技术转移工程师-高级-中等", "type": "单选", "difficulty": "中等", "question": "职务科技成果归属主体是？", "answer": "C", "options": {"A": "研发人员个人", "B": "政府", "C": "所在单位", "D": "合作方"}}, {"id": 158, "label": "技术转移转化服务-技术转移工程师-高级-中等", "type": "单选", "difficulty": "中等", "question": "技术合同认定登记核心作用是？", "answer": "B", "options": {"A": "满足归档要求", "B": "享受税收优惠，规范技术交易", "C": "仅用于对外宣传", "D": "仅用于内部统计"}}, {"id": 159, "label": "技术转移转化服务-技术转移工程师-高级-中等", "type": "单选", "difficulty": "中等", "question": "跨境技术合作核心风险是？", "answer": "D", "options": {"A": "文化差异", "B": "沟通不畅", "C": "成本过高", "D": "知识产权跨境保护、政策合规"}}, {"id": 160, "label": "技术转移转化服务-技术转移工程师-高级-简单", "type": "单选", "difficulty": "简单", "question": "技术转移谈判中技术经理人核心立场是？", "answer": "B", "options": {"A": "仅维护己方利益", "B": "妥协让步，快速成交", "C": "平衡双方利益，促成共赢", "D": "强势施压，获取最大利益"}}, {"id": 161, "label": "技术转移转化服务-技术转移工程师-高级-中等", "type": "单选", "difficulty": "中等", "question": "技术成果商业化关键环节是？", "answer": "C", "options": {"A": "技术研发完成", "B": "专利申请成功", "C": "市场验证、规模化生产及渠道搭建", "D": "获得政府补贴"}}, {"id": 162, "label": "技术转移转化服务-技术转移工程师-高级-中等", "type": "单选", "difficulty": "中等", "question": "发明专利保护期限为？", "answer": "C", "options": {"A": "10 年", "B": "15 年", "C": "20 年", "D": "30 年"}}, {"id": 163, "label": "技术转移转化服务-技术转移工程师-高级-中等", "type": "单选", "difficulty": "中等", "question": "专利无效宣告受理机构是？", "answer": "B", "options": {"A": "人民法院", "B": "国家知识产权局", "C": "市场监管局", "D": "科技部"}}, {"id": 164, "label": "技术转移转化服务-技术转移工程师-高级-简单", "type": "单选", "difficulty": "简单", "question": "商标保护期限为？", "answer": "A", "options": {"A": "10 年，可续展", "B": "15 年，不可续展", "C": "20 年，可续展", "D": "30 年，不可续展"}}, {"id": 165, "label": "技术转移转化服务-技术转移工程师-高级-中等", "type": "单选", "difficulty": "中等", "question": "商业秘密核心构成要件不包括？", "answer": "D", "options": {"A": "秘密性", "B": "价值性", "C": "保密性", "D": "公开性"}}, {"id": 166, "label": "技术转移转化服务-技术转移工程师-高级-中等", "type": "单选", "difficulty": "中等", "question": "知识产权质押融资核心抵押物是？", "answer": "A", "options": {"A": "专利、商标等知识产权", "B": "固定资产", "C": "流动资产", "D": "个人资产"}}, {"id": 167, "label": "技术转移转化服务-技术转移工程师-高级-中等", "type": "单选", "difficulty": "中等", "question": "专利申请核心文件不包括？", "answer": "D", "options": {"A": "说明书", "B": "权利要求书", "C": "摘要", "D": "产品说明书"}}, {"id": 168, "label": "技术转移转化服务-技术转移工程师-高级-简单", "type": "单选", "difficulty": "简单", "question": "知识产权合规审查核心目的是？", "answer": "B", "options": {"A": "满足审计要求", "B": "规避侵权风险，保障合法权益", "C": "提升企业形象", "D": "仅用于申报项目"}}, {"id": 169, "label": "技术转移转化服务-技术转移工程师-高级-中等", "type": "单选", "difficulty": "中等", "question": "专利布局核心策略不包括？", "answer": "D", "options": {"A": "核心专利布局", "B": "外围专利布局", "C": "全球布局", "D": "无规划随意申请"}}, {"id": 170, "label": "技术转移转化服务-技术转移工程师-高级-困难", "type": "单选", "difficulty": "困难", "question": "知识产权纠纷解决途径不包括？", "answer": "D", "options": {"A": "协商", "B": "调解", "C": "仲裁", "D": "暴力解决"}}, {"id": 171, "label": "技术转移转化服务-技术转移工程师-高级-中等", "type": "单选", "difficulty": "中等", "question": "专利年费作用是？", "answer": "A", "options": {"A": "维持专利权有效", "B": "政府收费", "C": "企业荣誉", "D": "无实际意义"}}, {"id": 172, "label": "技术转移转化服务-技术转移工程师-高级-中等", "type": "单选", "difficulty": "中等", "question": "技术经理人在技术与市场间核心角色是？", "answer": "B", "options": {"A": "技术执行者", "B": "桥梁衔接者，平衡技术可行性与市场需求", "C": "市场销售员", "D": "研发管理者"}}, {"id": 173, "label": "技术转移转化服务-技术转移工程师-高级-简单", "type": "单选", "difficulty": "简单", "question": "面对技术失败，技术经理人应具备素养是？", "answer": "B", "options": {"A": "逃避责任，归咎他人", "B": "理性复盘，总结经验，包容失败", "C": "隐瞒问题，掩盖错误", "D": "放弃项目，不再尝试"}}, {"id": 174, "label": "技术转移转化服务-技术转移工程师-高级-中等", "type": "单选", "difficulty": "中等", "question": "技术经理人团队管理核心是？", "answer": "C", "options": {"A": "严格管控，高压管理", "B": "放任自流，自由发展", "C": "赋能团队，激发创新，凝聚共识", "D": "仅关注业绩，忽略团队成长"}}, {"id": 175, "label": "技术转移转化服务-技术转移工程师-高级-中等", "type": "单选", "difficulty": "中等", "question": "技术经理人做项目决策主要依据是？", "answer": "C", "options": {"A": "个人经验主观判断", "B": "上级口头指示", "C": "数据分析、技术论证与市场调研结果", "D": "团队少数人主观意见"}}, {"id": 176, "label": "技术转移转化服务-技术转移工程师-高级-中等", "type": "单选", "difficulty": "中等", "question": "科技成果合法保护方式不包括？", "answer": "C", "options": {"A": "申请发明专利、实用新型", "B": "采取商业秘密保密管控", "C": "主动公开核心技术配方与工艺", "D": "登记软件著作权"}}, {"id": 177, "label": "技术转移转化服务-技术转移工程师-高级-中等", "type": "单选", "difficulty": "中等", "question": "科技成果转化中 “先使用后付费” 模式的核心优势是？", "answer": "A", "options": {"A": "降低企业前期技术投入门槛", "B": "加快专利申请速度", "C": "免除所有合作风险", "D": "直接实现技术无偿转让"}}, {"id": 178, "label": "技术转移转化服务-技术转移工程师-高级-简单", "type": "单选", "difficulty": "简单", "question": "下列哪种行为不属于职务科技成果转化范畴？", "answer": "D", "options": {"A": "技术转让、技术许可", "B": "科技成果作价入股", "C": "企业承接成果自主产业化", "D": "科研人员私自私下无偿赠与企业"}}, {"id": 179, "label": "技术转移转化服务-技术转移工程师-高级-中等", "type": "单选", "difficulty": "中等", "question": "技术许可模式中，独占许可指的是？", "answer": "B", "options": {"A": "许可方还可授权第三方", "B": "仅被许可方有权使用，许可方也不得使用", "C": "多家企业同时获得使用权", "D": "无任何使用权限限制"}}, {"id": 180, "label": "技术转移转化服务-技术转移工程师-高级-中等", "type": "单选", "difficulty": "中等", "question": "制约中小企业承接科技成果转化的最大痛点是？", "answer": "", "options": {"A": "技术数量过少", "B": "信息渠道过多", "C": "中试能力不足、转化资金短缺", "D": "政策扶持力度过大"}}, {"id": 181, "label": "技术转移转化服务-技术转移工程师-高级-中等", "type": "多选", "difficulty": "中等", "question": "验证工程师的核心能力包括？", "answer": "A|B|C|D", "options": {"A": "法规与标准理解", "B": "技术能力", "C": "质量风险管理", "D": "沟通与协作"}}, {"id": 182, "label": "技术转移转化服务-技术转移工程师-高级-中等", "type": "多选", "difficulty": "中等", "question": "高价值专利的内涵应当符合以下哪项要求？", "answer": "A|B|D", "options": {"A": "技术要好，专利的技术价值高", "B": "保护得要好，专利的法律价值高", "C": "前景要好，专利的未来应用潜力高", "D": "用得要好，专利的市场价值高"}}, {"id": 183, "label": "技术转移转化服务-技术转移工程师-高级-困难", "type": "多选", "difficulty": "困难", "question": "专利文献是世界上反映科技发明成果发展水平最迅速、最系统、最全面的信息资源，是科学技术竞争情报中最活跃的因素，以下说法中正确的是？", "answer": "A|C|D", "options": {"A": "全世界每年 90% 以上的发明创造都可以在专利文献中查到", "B": "全世界每年 80% 以上发明成果可以在专利以外的其他技术文献中查找到", "C": "企业善用专利信息，可平均节约 60% 左右的研发时间", "D": "企业善用专利信息，可平均节约 40% 左右的研发经费"}}, {"id": 184, "label": "技术转移转化服务-技术转移工程师-高级-中等", "type": "多选", "difficulty": "中等", "question": "如何提高专利的法律价值？", "answer": "B|C|D", "options": {"A": "参考相关法律文献，应用相对应的法律条款", "B": "采用层层递进的保护策略进行专利撰写，提高权利稳定性", "C": "撰写时减少专利权利要求中的非必要技术特征，扩大权利保护范围", "D": "采用专利群、族对技术进行全面保护"}}, {"id": 185, "label": "技术转移转化服务-技术转移工程师-高级-中等", "type": "多选", "difficulty": "中等", "question": "专利实施和运用的形式有？", "answer": "A|B|C|D", "options": {"A": "作价入股、质押融资", "B": "形成标准必要专利", "C": "自行实施、许可、转让", "D": "加入专利联盟"}}, {"id": 186, "label": "技术转移转化服务-技术转移工程师-高级-中等", "type": "多选", "difficulty": "中等", "question": "国家科技成果转化政策 “三部曲” 是指？", "answer": "A|B|C", "options": {"A": "《中华人民共和国促进科技成果转化法》", "B": "《实施 〈中华人民共和国促进科技成果转化法〉 若干规定》", "C": "《促进科技成果转移转化行动方案》", "D": "《促进国防工业科技成果民用转化的实施意见》"}}, {"id": 187, "label": "技术转移转化服务-技术转移工程师-高级-困难", "type": "多选", "difficulty": "困难", "question": "2021 年，国防科工局、财政部、国资委联合印发《促进国防工业科技成果民用转化的实施意见》，主要解决了国防科技成果转化中的？", "answer": "B|C", "options": {"A": "解决了国家投入经费项目中产生的专利质量不高的问题", "B": "明确权利归属、收益分配、尽职免责、解密等多方面关键内容", "C": "提出了国防工业科技成果价值评估、成果对接、专利实施的有效路径", "D": "提出了以技术成熟度为主的科技成果转化评价指标体系，解决了科技成果转化成果评估难的问题"}}, {"id": 188, "label": "技术转移转化服务-技术转移工程师-高级-中等", "type": "多选", "difficulty": "中等", "question": "根据《中国专利奖评奖办法（2023 年修订）》规定，外观设计专利设计要点及理念的表达的评价指标包括？", "answer": "A|B|C", "options": {"A": "设计要点独特性", "B": "艺术性及象征性", "C": "功能性", "D": "实用性"}}, {"id": 189, "label": "技术转移转化服务-技术转移工程师-高级-简单", "type": "多选", "difficulty": "简单", "question": "科技成果转化项目风险防控的措施包括下列哪些？", "answer": "A|B|C|D", "options": {"A": "开展风险评估", "B": "签订风险分担协议", "C": "建立风险预警机制", "D": "引入第三方担保"}}, {"id": 190, "label": "技术转移转化服务-技术转移工程师-高级-中等", "type": "多选", "difficulty": "中等", "question": "国家设立的科学技术奖包括以下？", "answer": "A|B|D", "options": {"A": "国家最高科学技术奖", "B": "国家自然科学奖", "C": "国家社会科学奖", "D": "中华人民共和国国际科学技术合作奖"}}, {"id": 191, "label": "技术转移转化服务-技术转移工程师-高级-中等", "type": "多选", "difficulty": "中等", "question": "构成技术合同的主体是？", "answer": "A|C|D", "options": {"A": "自然人", "B": "股东", "C": "非法人组织", "D": "法人"}}, {"id": 192, "label": "技术转移转化服务-技术转移工程师-高级-中等", "type": "多选", "difficulty": "中等", "question": "以下哪些选项属于工业企业技术开发的对象？", "answer": "A|B|D", "options": {"A": "产品的开发", "B": "设备工具的开发", "C": "新旧产品的维护", "D": "改善环境的技术开发"}}, {"id": 193, "label": "技术转移转化服务-技术转移工程师-高级-中等", "type": "多选", "difficulty": "中等", "question": "研发费用加计扣除政策中，下列哪些费用属于“其他相关费用”的统计范围？", "answer": "A|B|C|D", "options": {"A": "与研发活动直接相关的技术图书资料费", "B": "研发成果的论证、评审、验收费用", "C": "与研发活动相关的差旅费、会议费", "D": "研发人员的培训费、专家咨询费"}}, {"id": 194, "label": "技术转移转化服务-技术转移工程师-高级-中等", "type": "多选", "difficulty": "中等", "question": "以下哪些技术可以纳入企业所得税免税范围？", "answer": "A|B|D", "options": {"A": "专利技术", "B": "计算机软件著作权", "C": "专利租赁", "D": "集成电路布图设计权及植物新品种"}}, {"id": 195, "label": "技术转移转化服务-技术转移工程师-高级-简单", "type": "多选", "difficulty": "简单", "question": "下列哪些属于技术经理人在“科技成果概念验证”阶段的核心工作内容？", "answer": "A|B|C", "options": {"A": "调研技术的市场需求与商业化潜力", "B": "组织专家评估技术成熟度", "C": "分析技术转化的成本与收益预期", "D": "直接签订技术转让合同"}}, {"id": 196, "label": "技术转移转化服务-技术转移工程师-高级-中等", "type": "多选", "difficulty": "中等", "question": "国家科学技术进步奖应具备的三个条件是？", "answer": "B|C|D", "options": {"A": "依靠个人经验无法独立实现", "B": "技术创新性突出，技术经济指标先进", "C": "经应用推广，创造显著经济效益、社会效益、生态环境效益或者对维护国家安全做出显著贡献", "D": "在推动行业科学技术进步等方面有重大贡献"}}, {"id": 197, "label": "技术转移转化服务-技术转移工程师-高级-中等", "type": "多选", "difficulty": "中等", "question": "以下奖项中，属于省部级科学技术奖的是?", "answer": "B|C", "options": {"A": "集团科学技术奖", "B": "国防科学技术奖", "C": "军事科学技术奖", "D": "省部级科学技术奖"}}, {"id": 198, "label": "技术转移转化服务-技术转移工程师-高级-中等", "type": "多选", "difficulty": "中等", "question": "MIT 技术授权办公室（TLO）的职责包括？", "answer": "A|C|D", "options": {"A": "发明披露的初步评估", "B": "直接创办初创企业", "C": "签署专利许可协议", "D": "向发明人分配收益"}}, {"id": 199, "label": "技术转移转化服务-技术转移工程师-高级-中等", "type": "多选", "difficulty": "中等", "question": "根据《技术转移服务规范》，技术经理人应具备的“专业能力”包括哪些？", "answer": "A|BD", "options": {"A": "知识产权管理能力", "B": "技术成果评估能力", "C": "企业上市辅导与IPO申报能力", "D": "技术供需匹配与沟通协调能力"}}, {"id": 200, "label": "技术转移转化服务-技术转移工程师-高级-中等", "type": "多选", "difficulty": "中等", "question": "下列哪些属于“职务科技成果”的判断依据（根据《中华人民共和国促进科技成果转化法》）？", "answer": "A|B|C", "options": {"A": "利用法人或非法人组织的物质技术条件（资金、设备）完成", "B": "在执行法人或非法人组织的工作任务中完成", "C": "退休、调离原单位后1年内完成的与原工作任务相关的成果", "D": "个人利用业余时间、自有资金完成的成果"}}, {"id": 201, "label": "技术转移转化服务-技术转移工程师-高级-中等", "type": "多选", "difficulty": "中等", "question": "信息化评估与转化的优势包括?", "answer": "A|B|C|D", "options": {"A": "标准化，统一评价标准", "B": "信息化，提升操作效率", "C": "智能化，降低评估成本", "D": "多维化，便于检索与匹配"}}, {"id": 202, "label": "技术转移转化服务-技术转移工程师-高级-中等", "type": "多选", "difficulty": "中等", "question": "科技成果转化涉及的常见经济行为类型包括?", "answer": "A|B|C|D", "options": {"A": "科技成果许可", "B": "科技成果转让", "C": "科技成果作价入股", "D": "科技成果作价投资形成的国有股权处置"}}, {"id": 203, "label": "技术转移转化服务-技术转移工程师-高级-中等", "type": "多选", "difficulty": "中等", "question": "军工成果转民的四大核心诉求包括?", "answer": "A|B|C|D", "options": {"A": "政策合规性需求", "B": "实操指导性需求", "C": "战略适配性需求", "D": "风险防控性需求"}}, {"id": 204, "label": "技术转移转化服务-技术转移工程师-高级-中等", "type": "多选", "difficulty": "中等", "question": "科技成果转化过程中，技术经理人需协调的主体包括下列哪些？", "answer": "A|B|C|D", "options": {"A": "科研院所", "B": "企业", "C": "知识产权机构", "D": "金融机构"}}, {"id": 205, "label": "技术转移转化服务-技术转移工程师-高级-简单", "type": "多选", "difficulty": "简单", "question": "国防科技成果转化政策体系的功能包括？", "answer": "A|B|C|D", "options": {"A": "保密安全管控体系", "B": "知识产权管理体系", "C": "国有资产保障体系", "D": "军民融合协同体系"}}, {"id": 206, "label": "技术转移转化服务-技术转移工程师-高级-中等", "type": "多选", "difficulty": "中等", "question": "科技成果转化收益分配时，需考虑的因素包括下列哪些？", "answer": "A|B|C", "options": {"A": "科研团队贡献度", "B": "成果完成单位投入", "C": "技术转化难度", "D": "技术经理人个人人脉资源"}}, {"id": 207, "label": "技术转移转化服务-技术转移工程师-高级-中等", "type": "多选", "difficulty": "中等", "question": "职务科技成果赋权改革的核心内容包括？", "answer": "A|B|C|D", "options": {"A": "赋予科研人员对成果的所有权或长期使用权", "B": "单位可将财政性资金形成的职务科技成果所有权按不低于 70% 的比例赋予科研团队", "C": "支持 “先赋权后转化” 模式", "D": "科研人员可以共同权属人身份主导转化"}}, {"id": 208, "label": "技术转移转化服务-技术转移工程师-高级-中等", "type": "多选", "difficulty": "中等", "question": "我国技术交易市场总体特点包括？", "answer": "A|B|C|D", "options": {"A": "技术市场和成果转化合同规模持续增长", "B": "企业在成果转化中的主体地位进一步突出", "C": "实施许可交易逐渐增多", "D": "产学研合作逐渐加强"}}, {"id": 209, "label": "技术转移转化服务-技术转移工程师-高级-简单", "type": "多选", "difficulty": "简单", "question": "科技成果评估的内容包括？", "answer": "A|B|C|D", "options": {"A": "科学价值", "B": "技术价值", "C": "经济价值", "D": "社会和文化价值"}}, {"id": 210, "label": "技术转移转化服务-技术转移工程师-高级-中等", "type": "多选", "difficulty": "中等", "question": "技术经理人的核心职业能力体系应包含以下哪些维度？", "answer": "A|C|D", "options": {"A": "技术专业能力", "B": "行政后勤管理能力", "C": "项目管理能力", "D": "商业运营能力"}}, {"id": 211, "label": "技术转移转化服务-技术转移工程师-高级-中等", "type": "多选", "difficulty": "中等", "question": "技术项目全生命周期管理中，“项目收尾阶段”的核心工作包括以下哪些内容？", "answer": "A|B|D", "options": {"A": "项目成果验收", "B": "项目文档归档", "C": "项目团队招聘", "D": "项目绩效复盘"}}, {"id": 212, "label": "技术转移转化服务-技术转移工程师-高级-中等", "type": "判断", "difficulty": "中等", "question": "专利包括发明、实用新型、外观设计。", "answer": "正确", "options": {"A": "", "B": "", "C": "", "D": ""}}, {"id": 213, "label": "技术转移转化服务-技术转移工程师-高级-中等", "type": "判断", "difficulty": "中等", "question": "权利要求内容越多保护范围越大。", "answer": "错误", "options": {"A": "", "B": "", "C": "", "D": ""}}, {"id": 214, "label": "技术转移转化服务-技术转移工程师-高级-中等", "type": "判断", "difficulty": "中等", "question": "国防专利仅指发明专利。", "answer": "正确", "options": {"A": "", "B": "", "C": "", "D": ""}}, {"id": 215, "label": "技术转移转化服务-技术转移工程师-高级-简单", "type": "判断", "difficulty": "简单", "question": "在收益法评估中，收益期限按法定寿命与经济寿命孰长确定。", "answer": "错误", "options": {"A": "", "B": "", "C": "", "D": ""}}, {"id": 216, "label": "技术转移转化服务-技术转移工程师-高级-中等", "type": "判断", "difficulty": "中等", "question": "专利权保护期限的启算时间是专利授权日。", "answer": "错误", "options": {"A": "", "B": "", "C": "", "D": ""}}, {"id": 217, "label": "技术转移转化服务-技术转移工程师-高级-中等", "type": "判断", "difficulty": "中等", "question": "国防知识产权评估的基本方法包括市场法、收益法和成本法。", "answer": "正确", "options": {"A": "", "B": "", "C": "", "D": ""}}, {"id": 218, "label": "技术转移转化服务-技术转移工程师-高级-中等", "type": "判断", "difficulty": "中等", "question": "技术合同认定登记实行按地域、卖方申请、一次性登记制度。", "answer": "正确", "options": {"A": "", "B": "", "C": "", "D": ""}}, {"id": 219, "label": "技术转移转化服务-技术转移工程师-高级-中等", "type": "判断", "difficulty": "中等", "question": "申请认定登记的合同，当事人约定提交有关技术成果的载体，应在合理的数量范围内。", "answer": "正确", "options": {"A": "", "B": "", "C": "", "D": ""}}, {"id": 220, "label": "技术转移转化服务-技术转移工程师-高级-简单", "type": "判断", "difficulty": "简单", "question": "当事人就承担政府计划项目而与有关计划主管部门或者项目执行部门订立的技术合同申请认定登记，符合《中华人民共和国民法典》规定的，应予受理。", "answer": "正确", "options": {"A": "", "B": "", "C": "", "D": ""}}, {"id": 221, "label": "技术转移转化服务-技术转移工程师-高级-中等", "type": "判断", "difficulty": "中等", "question": "技术的价值评估只与技术本身的特性有关，和企业的管理水平毫无关系。", "answer": "错误", "options": {"A": "", "B": "", "C": "", "D": ""}}, {"id": 222, "label": "技术转移转化服务-技术转移工程师-高级-中等", "type": "判断", "difficulty": "中等", "question": "若一项技术在当前市场上没有直接的收益产生，那么其评估价值一定为零。", "answer": "错误", "options": {"A": "", "B": "", "C": "", "D": ""}}, {"id": 223, "label": "技术转移转化服务-技术转移工程师-高级-中等", "type": "判断", "difficulty": "中等", "question": "市场法评估技术价值的前提是存在活跃的、类似技术交易的市场。", "answer": "正确", "options": {"A": "", "B": "", "C": "", "D": ""}}, {"id": 224, "label": "技术转移转化服务-技术转移工程师-高级-中等", "type": "判断", "difficulty": "中等", "question": "国家最高科学技术奖每次授予人数不超过2名。", "answer": "正确", "options": {"A": "", "B": "", "C": "", "D": ""}}, {"id": 225, "label": "技术转移转化服务-技术转移工程师-高级-中等", "type": "判断", "difficulty": "中等", "question": "国家科学技术奖实行提名制度，且不受理自荐。", "answer": "正确", "options": {"A": "", "B": "", "C": "", "D": ""}}, {"id": 226, "label": "技术转移转化服务-技术转移工程师-高级-中等", "type": "判断", "difficulty": "中等", "question": "国家科技奖评审活动坚持 “三公原则” 是指公开、公平、公正。", "answer": "正确", "options": {"A": "", "B": "", "C": "", "D": ""}}, {"id": 227, "label": "技术转移转化服务-技术转移工程师-高级-中等", "type": "判断", "difficulty": "中等", "question": "国防科技成果鉴定是申报国防奖的必要前提。", "answer": "正确", "options": {"A": "", "B": "", "C": "", "D": ""}}, {"id": 228, "label": "技术转移转化服务-技术转移工程师-高级-中等", "type": "判断", "difficulty": "中等", "question": "在申报科技奖励时，提交的专利数量越多，获奖概率越大。", "answer": "错误", "options": {"A": "", "B": "", "C": "", "D": ""}}, {"id": 229, "label": "技术转移转化服务-技术转移工程师-高级-简单", "type": "判断", "difficulty": "简单", "question": "报奖项目的名称可以与申报时的名称不同。", "answer": "正确", "options": {"A": "", "B": "", "C": "", "D": ""}}, {"id": 230, "label": "技术转移转化服务-技术转移工程师-高级-中等", "type": "判断", "difficulty": "中等", "question": "技术经理人属于国家职业分类大典中的新职业，2022 年被正式纳入“专业技术人员”类别。", "answer": "正确", "options": {"A": "", "B": "", "C": "", "D": ""}}, {"id": 231, "label": "技术转移转化服务-技术转移工程师-高级-中等", "type": "判断", "difficulty": "中等", "question": "技术资产的垄断性会因专利保护期届满而自动消失。", "answer": "正确", "options": {"A": "", "B": "", "C": "", "D": ""}}, {"id": 232, "label": "技术转移转化服务-技术转移工程师-高级-中等", "type": "判断", "difficulty": "中等", "question": "成果转化实施许可涉及资产权属的转移，需严格遵循国有资产交易相关审批规定。", "answer": "错误", "options": {"A": "", "B": "", "C": "", "D": ""}}, {"id": 233, "label": "技术转移转化服务-技术转移工程师-高级-简单", "type": "判断", "difficulty": "简单", "question": "国防科技成果转化收益全部留归单位，其奖酬支出不受本单位当年工资总额限制，不纳入工资总额基数。", "answer": "正确", "options": {"A": "", "B": "", "C": "", "D": ""}}, {"id": 234, "label": "技术转移转化服务-技术转移工程师-高级-中等", "type": "判断", "difficulty": "中等", "question": "知识产权涉及重大国防利益的，所产生的知识产权归受托方所有，委托方享有非独占的免费许可使用权。", "answer": "错误", "options": {"A": "", "B": "", "C": "", "D": ""}}, {"id": 235, "label": "技术转移转化服务-技术转移工程师-高级-简单", "type": "判断", "difficulty": "简单", "question": "科研人员在完成本职工作前提下兼职或离岗创业，视为违规行为。", "answer": "错误", "options": {"A": "", "B": "", "C": "", "D": ""}}, {"id": 236, "label": "技术转移转化服务-技术转移工程师-高级-中等", "type": "判断", "difficulty": "中等", "question": "职务科技成果资产单列管理制度中，作价投资形成的国有股权纳入保值增值考核范围。", "answer": "错误", "options": {"A": "", "B": "", "C": "", "D": ""}}, {"id": 237, "label": "技术转移转化服务-技术转移工程师-高级-中等", "type": "判断", "difficulty": "中等", "question": "技术项目的“范围管理”应在项目启动阶段一次性确定，后续无需调整，以确保项目进度稳定。", "answer": "错误", "options": {"A": "", "B": "", "C": "", "D": ""}}, {"id": 238, "label": "技术转移转化服务-技术转移工程师-高级-中等", "type": "判断", "difficulty": "中等", "question": "企业开展知识产权质押融资时，质押物需经过专业评估机构对知识产权的法律状态、价值及变现能力进行评估。", "answer": "正确", "options": {"A": "", "B": "", "C": "", "D": ""}}, {"id": 239, "label": "技术转移转化服务-技术转移工程师-高级-简单", "type": "判断", "difficulty": "简单", "question": "技术成果转化中，“产学研合作”模式的核心是通过高校、科研院所与企业的资源整合，实现技术从实验室到产业化的落地。", "answer": "正确", "options": {"A": "", "B": "", "C": "", "D": ""}}, {"id": 240, "label": "技术转移转化服务-技术转移工程师-高级-中等", "type": "判断", "difficulty": "中等", "question": "技术经理人在进行技术评估时，仅需关注技术的先进性，无需考虑技术的市场接受度和产业化成本，因为后者由企业运营部门负责。", "answer": "错误", "options": {"A": "", "B": "", "C": "", "D": ""}}, {"id": 241, "label": "技术转移转化服务-技术转移工程师-高级-中等", "type": "判断", "difficulty": "中等", "question": "技术团队的“绩效考核”应采用统一标准，避免因岗位差异导致考核不公平，以确保团队稳定性。", "answer": "错误", "options": {"A": "", "B": "", "C": "", "D": ""}}, {"id": 242, "label": "技术转移转化服务-技术转移工程师-高级-简单", "type": "判断", "difficulty": "简单", "question": "专利侵权纠纷中，“停止侵害”是常见的法律救济方式，即要求侵权方立即停止使用、销售侵犯专利权的产品或技术。", "answer": "正确", "options": {"A": "", "B": "", "C": "", "D": ""}}, {"id": 243, "label": "技术转移转化服务-技术转移工程师-高级-中等", "type": "判断", "difficulty": "中等", "question": "技术战略制定的“SWOT分析”中，“机会（O）”和“威胁（T）”主要聚焦企业内部技术资源与能力，与外部市场环境无关。", "answer": "错误", "options": {"A": "", "B": "", "C": "", "D": ""}}, {"id": 244, "label": "技术转移转化服务-技术转移工程师-高级-中等", "type": "判断", "difficulty": "中等", "question": "技术成果的“中试放大”阶段，主要任务是验证实验室技术在规模化生产条件下的工艺稳定性、产品质量一致性及成本可控性。", "answer": "正确", "options": {"A": "", "B": "", "C": "", "D": ""}}, {"id": 245, "label": "技术转移转化服务-技术转移工程师-高级-中等", "type": "判断", "difficulty": "中等", "question": "技术合同中的“保密条款”仅需约定保密内容和保密期限，无需明确泄密后的赔偿责任，避免合同条款过于复杂。", "answer": "错误", "options": {"A": "", "B": "", "C": "", "D": ""}}, {"id": 246, "label": "技术转移转化服务-技术转移工程师-高级-中等", "type": "判断", "difficulty": "中等", "question": "科技型企业申请政府专项补贴时，技术经理人需协助梳理技术成果的创新性证明材料，确保符合补贴政策的核心要求。", "answer": "正确", "options": {"A": "", "B": "", "C": "", "D": ""}}, {"id": 247, "label": "技术转移转化服务-技术转移工程师-高级-中等", "type": "判断", "difficulty": "中等", "question": "技术项目风险管理中，“风险转移”策略是指将风险导致的损失直接转嫁给第三方，无需企业自身承担任何风险责任。", "answer": "错误", "options": {"A": "", "B": "", "C": "", "D": ""}}, {"id": 248, "label": "技术转移转化服务-技术转移工程师-高级-简单", "type": "判断", "difficulty": "简单", "question": "技术评估的“成本法”主要通过计算技术研发过程中投入的直接成本和间接成本，确定技术的价值，适用于尚未实现产业化的新技术。", "answer": "正确", "options": {"A": "", "B": "", "C": "", "D": ""}}, {"id": 249, "label": "技术转移转化服务-技术转移工程师-高级-中等", "type": "判断", "difficulty": "中等", "question": "技术团队的“沟通管理”中，横向沟通（团队成员间）比纵向沟通（上下级间）更重要，因为前者直接影响技术协作效率。", "answer": "错误", "options": {"A": "", "B": "", "C": "", "D": ""}}, {"id": 250, "label": "技术转移转化服务-技术转移工程师-高级-中等", "type": "判断", "difficulty": "中等", "question": "商标权的“续展”需在商标有效期满前12个月内提出申请，逾期未申请的，商标权将自动终止，无法恢复。", "answer": "错误", "options": {"A": "", "B": "", "C": "", "D": ""}}, {"id": 251, "label": "技术转移转化服务-技术转移工程师-高级-中等", "type": "判断", "difficulty": "中等", "question": "技术成果转化的“商业模式设计”需明确技术的盈利路径，这是技术产业化成功的关键前提。", "answer": "正确", "options": {"A": "", "B": "", "C": "", "D": ""}}, {"id": 252, "label": "技术转移转化服务-技术转移工程师-高级-中等", "type": "判断", "difficulty": "中等", "question": "根据《中华人民共和国促进科技成果转化法》，科技成果转化收益中，科研团队获得的奖励比例最低不得低于50%。", "answer": "正确", "options": {"A": "", "B": "", "C": "", "D": ""}}, {"id": 253, "label": "技术转移转化服务-技术转移工程师-高级-简单", "type": "判断", "difficulty": "简单", "question": "发明专利的保护期限自专利授权公告日起计算。", "answer": "错误", "options": {"A": "", "B": "", "C": "", "D": ""}}, {"id": 254, "label": "技术转移转化服务-技术转移工程师-高级-困难", "type": "判断", "difficulty": "困难", "question": "技术开发合同属于我国《中华人民共和国民法典》规定的技术合同法定类型之一。", "answer": "正确", "options": {"A": "", "B": "", "C": "", "D": ""}}, {"id": 255, "label": "技术转移转化服务-技术转移工程师-高级-中等", "type": "判断", "difficulty": "中等", "question": "科技型中小企业认定中，营业收入5000万元以下的企业，研发费用占营业收入比例要求不低于3%。", "answer": "错误", "options": {"A": "", "B": "", "C": "", "D": ""}}, {"id": 256, "label": "技术转移转化服务-技术转移工程师-高级-简单", "type": "判断", "difficulty": "简单", "question": "技术合同认定登记的核心目的是帮助企业享受税收优惠等政策支持。", "answer": "正确", "options": {"A": "", "B": "", "C": "", "D": ""}}, {"id": 257, "label": "技术转移转化服务-技术转移工程师-高级-中等", "type": "判断", "difficulty": "中等", "question": "为科学研究目的使用他人专利技术，属于“不视为侵犯专利权”的法定情形。", "answer": "正确", "options": {"A": "", "B": "", "C": "", "D": ""}}, {"id": 258, "label": "技术转移转化服务-技术转移工程师-高级-中等", "type": "判断", "difficulty": "中等", "question": "高价值专利培育的核心目标是提升专利申请数量。", "answer": "错误", "options": {"A": "", "B": "", "C": "", "D": ""}}, {"id": 259, "label": "技术转移转化服务-技术转移工程师-高级-中等", "type": "判断", "difficulty": "中等", "question": "技术转让合同中，无需明确约定技术成果的权属状况。", "answer": "错误", "options": {"A": "", "B": "", "C": "", "D": ""}}, {"id": 260, "label": "技术转移转化服务-技术转移工程师-高级-中等", "type": "判断", "difficulty": "中等", "question": "技术经理人协助企业申报政府科技项目时，需优先确保申报内容与政策要求匹配。", "answer": "正确", "options": {"A": "", "B": "", "C": "", "D": ""}}, {"id": 261, "label": "技术转移转化服务-技术转移工程师-高级-中等", "type": "判断", "difficulty": "中等", "question": "市盈率法是专利价值评估的常用方法之一。", "answer": "错误", "options": {"A": "", "B": "", "C": "", "D": ""}}, {"id": 262, "label": "技术转移转化服务-技术转移工程师-高级-中等", "type": "判断", "difficulty": "中等", "question": "科技成果转化“死亡之谷”指的是实验室成果到产业化阶段的困境。", "answer": "正确", "options": {"A": "", "B": "", "C": "", "D": ""}}, {"id": 263, "label": "技术转移转化服务-技术转移工程师-高级-中等", "type": "判断", "difficulty": "中等", "question": "企业上市辅导能力是技术经理人必须具备的核心能力。", "answer": "错误", "options": {"A": "", "B": "", "C": "", "D": ""}}, {"id": 264, "label": "技术转移转化服务-技术转移工程师-高级-中等", "type": "判断", "difficulty": "中等", "question": "技术咨询合同的服务标的是具体的技术成果。", "answer": "错误", "options": {"A": "", "B": "", "C": "", "D": ""}}, {"id": 265, "label": "技术转移转化服务-技术转移工程师-高级-简单", "type": "判断", "difficulty": "简单", "question": "科技成果转化收益分配中，应优先保障科研团队的奖励。", "answer": "正确", "options": {"A": "", "B": "", "C": "", "D": ""}}, {"id": 266, "label": "技术转移转化服务-技术转移工程师-高级-中等", "type": "判断", "difficulty": "中等", "question": "个体工商户可享受研发费用加计扣除政策。", "answer": "错误", "options": {"A": "", "B": "", "C": "", "D": ""}}, {"id": 267, "label": "技术转移转化服务-技术转移工程师-高级-中等", "type": "判断", "difficulty": "中等", "question": "专利侵权纠纷可通过协商、行政处理、诉讼等途径解决。", "answer": "正确", "options": {"A": "", "B": "", "C": "", "D": ""}}, {"id": 268, "label": "技术转移转化服务-技术转移工程师-高级-中等", "type": "判断", "difficulty": "中等", "question": "技术经理人在项目孵化环节需直接投资孵化项目。", "answer": "错误", "options": {"A": "", "B": "", "C": "", "D": ""}}, {"id": 269, "label": "技术转移转化服务-技术转移工程师-高级-困难", "type": "判断", "difficulty": "困难", "question": "卫星导航技术属于典型的军民两用技术。", "answer": "正确", "options": {"A": "", "B": "", "C": "", "D": ""}}, {"id": 270, "label": "技术转移转化服务-技术转移工程师-高级-中等", "type": "判断", "difficulty": "中等", "question": "违反法律、行政法规强制性规定的技术合同无效。", "answer": "正确", "options": {"A": "", "B": "", "C": "", "D": ""}}, {"id": 271, "label": "技术转移转化服务-技术转移工程师-高级-简单", "type": "判断", "difficulty": "简单", "question": "技术成果转化服务平台的核心功能是匹配技术供需信息。", "answer": "正确", "options": {"A": "", "B": "", "C": "", "D": ""}}, {"id": 272, "label": "技术转移转化服务-技术转移工程师-高级-中等", "type": "判断", "difficulty": "中等", "question": "外观设计专利的保护期限为15年。", "answer": "错误", "options": {"A": "", "B": "", "C": "", "D": ""}}, {"id": 273, "label": "技术转移转化服务-技术转移工程师-高级-简单", "type": "判断", "difficulty": "简单", "question": "诚实守信是技术经理人职业伦理的首要原则。", "answer": "正确", "options": {"A": "", "B": "", "C": "", "D": ""}}, {"id": 274, "label": "技术转移转化服务-技术转移工程师-高级-中等", "type": "判断", "difficulty": "中等", "question": "科技成果转化可行性分析中，首要分析的是技术成熟度。", "answer": "正确", "options": {"A": "", "B": "", "C": "", "D": ""}}, {"id": 275, "label": "技术转移转化服务-技术转移工程师-高级-中等", "type": "判断", "difficulty": "中等", "question": "企业行政办公费用属于研发费用加计扣除的范围。", "answer": "错误", "options": {"A": "", "B": "", "C": "", "D": ""}}, {"id": 276, "label": "技术转移转化服务-技术转移工程师-高级-简单", "type": "判断", "difficulty": "简单", "question": "普通许可模式下，许可方可自行使用技术且许可他人使用。", "answer": "正确", "options": {"A": "", "B": "", "C": "", "D": ""}}, {"id": 277, "label": "技术转移转化服务-技术转移工程师-高级-中等", "type": "判断", "difficulty": "中等", "question": "国防科技成果“军转民”无需完成涉密成果解密审批。", "answer": "错误", "options": {"A": "", "B": "", "C": "", "D": ""}}, {"id": 278, "label": "技术转移转化服务-技术转移工程师-高级-中等", "type": "判断", "difficulty": "中等", "question": "技术经理人开展知识产权尽职调查时，需首要核查知识产权的有效性与权属。", "answer": "正确", "options": {"A": "", "B": "", "C": "", "D": ""}}, {"id": 279, "label": "技术转移转化服务-技术转移工程师-高级-中等", "type": "判断", "difficulty": "中等", "question": "专利实施许可合同属于技术开发合同的子类。", "answer": "错误", "options": {"A": "", "B": "", "C": "", "D": ""}}, {"id": 280, "label": "技术转移转化服务-技术转移工程师-高级-中等", "type": "判断", "difficulty": "中等", "question": "技术成果仅用于基础研究属于科技成果转化的主要方式。", "answer": "错误", "options": {"A": "", "B": "", "C": "", "D": ""}}, {"id": 281, "label": "技术转移转化服务-技术转移工程师-高级-简单", "type": "判断", "difficulty": "简单", "question": "技术合同无效的情形包括“恶意串通，损害他人合法权益”。", "answer": "正确", "options": {"A": "", "B": "", "C": "", "D": ""}}, {"id": 282, "label": "技术转移转化服务-技术转移工程师-高级-中等", "type": "判断", "difficulty": "中等", "question": "职务科技成果转化收益全部归研发人员个人所有。", "answer": "错误", "options": {"A": "", "B": "", "C": "", "D": ""}}, {"id": 283, "label": "技术转移转化服务-技术转移工程师-高级-中等", "type": "判断", "difficulty": "中等", "question": "技术许可分为独占许可、排他许可和普通许可三种常见类型。", "answer": "正确", "options": {"A": "", "B": "", "C": "", "D": ""}}, {"id": 284, "label": "技术转移转化服务-技术转移工程师-高级-中等", "type": "判断", "difficulty": "中等", "question": "技术转让是指技术所有权的转移，技术许可仅转让使用权。", "answer": "正确", "options": {"A": "", "B": "", "C": "", "D": ""}}, {"id": 285, "label": "技术转移转化服务-技术转移工程师-高级-中等", "type": "判断", "difficulty": "中等", "question": "科技成果转化中的作价入股，成果所有权需变更至企业名下。", "answer": "正确", "options": {"A": "", "B": "", "C": "", "D": ""}}, {"id": 286, "label": "技术转移转化服务-技术转移工程师-高级-困难", "type": "判断", "difficulty": "困难", "question": "技术咨询、技术服务合同不属于技术合同认定登记范围。", "answer": "错误", "options": {"A": "", "B": "", "C": "", "D": ""}}, {"id": 287, "label": "技术转移转化服务-技术转移工程师-高级-中等", "type": "判断", "difficulty": "中等", "question": "排他许可中，许可方自身不可再使用该专利技术。", "answer": "错误", "options": {"A": "", "B": "", "C": "", "D": ""}}, {"id": 288, "label": "技术转移转化服务-技术转移工程师-高级-中等", "type": "判断", "difficulty": "中等", "question": "职务科技成果完成人享有同等条件下优先转化的权利。", "answer": "正确", "options": {"A": "", "B": "", "C": "", "D": ""}}, {"id": 289, "label": "技术转移转化服务-技术转移工程师-高级-简单", "type": "判断", "difficulty": "简单", "question": "技术成熟度越低，成果转化落地的风险通常越高。", "answer": "正确", "options": {"A": "", "B": "", "C": "", "D": ""}}, {"id": 290, "label": "技术转移转化服务-技术转移工程师-高级-中等", "type": "判断", "difficulty": "中等", "question": "外观设计专利可以保护产品的内部构造与技术方法。", "answer": "错误", "options": {"A": "", "B": "", "C": "", "D": ""}}, {"id": 291, "label": "技术转移转化服务-技术转移工程师-高级-简单", "type": "判断", "difficulty": "简单", "question": "专利侵权诉讼中，现有技术抗辩属于合法抗辩理由。", "answer": "正确", "options": {"A": "", "B": "", "C": "", "D": ""}}, {"id": 292, "label": "技术转移转化服务-技术转移工程师-高级-中等", "type": "判断", "difficulty": "中等", "question": "技术转移中，技术价值评估仅可使用收益法一种方法。", "answer": "错误", "options": {"A": "", "B": "", "C": "", "D": ""}}, {"id": 293, "label": "技术转移转化服务-技术转移工程师-高级-中等", "type": "判断", "difficulty": "中等", "question": "技术合同认定登记后，可享受国家相关税收优惠政策。", "answer": "正确", "options": {"A": "", "B": "", "C": "", "D": ""}}, {"id": 294, "label": "技术转移转化服务-技术转移工程师-高级-简单", "type": "判断", "difficulty": "简单", "question": "国防专利可以随意向国外单位或个人转让、许可。", "answer": "错误", "options": {"A": "", "B": "", "C": "", "D": ""}}, {"id": 295, "label": "技术转移转化服务-技术转移工程师-高级-中等", "type": "判断", "difficulty": "中等", "question": "科技成果转化的风险仅包含技术风险，不包含市场风险。", "answer": "错误", "options": {"A": "", "B": "", "C": "", "D": ""}}, {"id": 296, "label": "技术转移转化服务-技术转移工程师-高级-中等", "type": "判断", "difficulty": "中等", "question": "委托开发完成的发明创造，专利申请权可通过合同约定归属。", "answer": "正确", "options": {"A": "", "B": "", "C": "", "D": ""}}, {"id": 297, "label": "技术转移转化服务-技术转移工程师-高级-中等", "type": "判断", "difficulty": "中等", "question": "合作开发的技术成果，任何一方可单独转让共有专利。", "answer": "错误", "options": {"A": "", "B": "", "C": "", "D": ""}}, {"id": 298, "label": "技术转移转化服务-技术转移工程师-高级-中等", "type": "判断", "difficulty": "中等", "question": "中试的核心目的是验证技术规模化生产的可行性。", "answer": "正确", "options": {"A": "", "B": "", "C": "", "D": ""}}, {"id": 299, "label": "技术转移转化服务-技术转移工程师-高级-困难", "type": "判断", "difficulty": "困难", "question": "技术秘密一旦公开，即丧失商业秘密的法律保护效力。", "answer": "正确", "options": {"A": "", "B": "", "C": "", "D": ""}}, {"id": 300, "label": "技术转移转化服务-技术转移工程师-高级-中等", "type": "判断", "difficulty": "中等", "question": "技术转移中的尽职调查，无需核查知识产权权属状态。", "answer": "错误", "options": {"A": "", "B": "", "C": "", "D": ""}}, {"id": 301, "label": "技术转移转化服务-技术转移工程师-高级-中等", "type": "判断", "difficulty": "中等", "question": "科技成果转化仅指将技术转让给企业，不包含自主产业化。", "answer": "错误", "options": {"A": "", "B": "", "C": "", "D": ""}}];
+
+// ==================== STORAGE ====================
+const STORAGE_KEY = 'tech_transfer_quiz_data';
+
+function loadData() {
+  const raw = localStorage.getItem(STORAGE_KEY);
+  if (raw) return JSON.parse(raw);
+  return {
+    answers: {},       // { questionId: { userAnswer, correct, timestamp, confidence } }
+    reviews: {},       // { questionId: { stage, nextReview, lastReview, history } }
+    currentIndex: 0,   // for sequential mode
+    randomOrder: []    // for random mode
+  };
+}
+
+function saveData(data) {
+  localStorage.setItem(STORAGE_KEY, JSON.stringify(data));
+}
+
+let appData = loadData();
+
+// ==================== ROUTING ====================
+let currentPage = 'dashboard';
+
+function navigateTo(page) {
+  currentPage = page;
+  document.querySelectorAll('.nav-item').forEach(el => {
+    el.classList.toggle('active', el.dataset.page === page);
+  });
+  renderPage(page);
+}
+
+function renderPage(page) {
+  const main = document.getElementById('mainContent');
+  switch(page) {
+    case 'dashboard': renderDashboard(main); break;
+    case 'practice': renderPractice(main); break;
+    case 'random': renderRandom(main); break;
+    case 'review': renderReview(main); break;
+    case 'wrongbook': renderWrongBook(main); break;
+  }
+  updateBadges();
+}
+
+// ==================== BADGES ====================
+function updateBadges() {
+  const wrongCount = Object.values(appData.answers).filter(a => !a.correct).length;
+  const reviewDue = getDueReviews().length;
+  
+  const wrongBadge = document.getElementById('wrongBadge');
+  const reviewBadge = document.getElementById('reviewBadge');
+  
+  if (wrongCount > 0) {
+    wrongBadge.textContent = wrongCount;
+    wrongBadge.style.display = 'inline';
+  } else {
+    wrongBadge.style.display = 'none';
+  }
+  
+  if (reviewDue > 0) {
+    reviewBadge.textContent = reviewDue;
+    reviewBadge.style.display = 'inline';
+  } else {
+    reviewBadge.style.display = 'none';
+  }
+}
+
+// ==================== EBBINGHAUS ====================
+const EBBINGHAUS_STAGES = [
+  { stage: 0, name: '初次', hours: 0.33 },      // 20 minutes
+  { stage: 1, name: '第1次', hours: 24 },        // 1 day
+  { stage: 2, name: '第2次', hours: 48 },        // 2 days
+  { stage: 3, name: '第3次', hours: 96 },        // 4 days
+  { stage: 4, name: '第4次', hours: 168 },       // 7 days
+  { stage: 5, name: '第5次', hours: 360 },       // 15 days
+  { stage: 6, name: '第6次', hours: 720 },       // 30 days
+];
+
+function getEbbinghausInterval(stage) {
+  if (stage >= EBBINGHAUS_STAGES.length) return null; // fully mastered
+  return EBBINGHAUS_STAGES[stage]?.hours || null;
+}
+
+function scheduleNextReview(questionId, confidence) {
+  // confidence: 1=完全不会, 2=有点印象, 3=基本掌握, 4=完全掌握
+  const existing = appData.reviews[questionId] || { stage: 0, history: [] };
+  
+  let nextStage;
+  if (confidence <= 2) {
+    // Forgot or unsure: go back to stage 0 or 1
+    nextStage = Math.max(0, existing.stage - 2);
+  } else if (confidence === 3) {
+    // Mostly correct: advance one stage
+    nextStage = existing.stage + 1;
+  } else {
+    // Fully mastered: advance two stages
+    nextStage = existing.stage + 2;
+  }
+  
+  nextStage = Math.max(0, nextStage);
+  
+  if (nextStage >= EBBINGHAUS_STAGES.length) {
+    // Fully mastered — completed all review stages
+    appData.reviews[questionId] = {
+      stage: 'mastered',
+      nextReview: null,
+      lastReview: Date.now(),
+      history: [...existing.history, { date: Date.now(), confidence, action: 'mastered' }]
+    };
+  } else {
+    const interval = getEbbinghausInterval(nextStage);
+    appData.reviews[questionId] = {
+      stage: nextStage,
+      nextReview: Date.now() + interval * 3600 * 1000,
+      lastReview: Date.now(),
+      history: [...existing.history, { date: Date.now(), confidence, action: 'scheduled', nextStage }]
+    };
+  }
+  saveData(appData);
+}
+
+function getDueReviews() {
+  const now = Date.now();
+  return Object.entries(appData.reviews)
+    .filter(([_, r]) => r.nextReview && r.nextReview <= now)
+    .map(([qid]) => parseInt(qid));
+}
+
+// ==================== HELPERS ====================
+function getStats() {
+  const total = ALL_QUESTIONS.length;
+  const answered = Object.keys(appData.answers).length;
+  const correct = Object.values(appData.answers).filter(a => a.correct).length;
+  const wrong = answered - correct;
+  const accuracy = answered > 0 ? Math.round((correct / answered) * 100) : 0;
+  
+  // By difficulty
+  const diffStats = { 简单: { total: 0, correct: 0 }, 中等: { total: 0, correct: 0 }, 困难: { total: 0, correct: 0 } };
+  ALL_QUESTIONS.forEach(q => {
+    diffStats[q.difficulty].total++;
+    const ans = appData.answers[q.id];
+    if (ans && ans.correct) diffStats[q.difficulty].correct++;
+  });
+  
+  const mastered = Object.values(appData.reviews).filter(r => r.stage === 'mastered').length;
+  const reviewing = Object.values(appData.reviews).filter(r => r.stage !== 'mastered' && r.nextReview).length;
+  
+  return { total, answered, correct, wrong, accuracy, diffStats, mastered, reviewing };
+}
+
+function shuffleArray(arr) {
+  const a = [...arr];
+  for (let i = a.length - 1; i > 0; i--) {
+    const j = Math.floor(Math.random() * (i + 1));
+    [a[i], a[j]] = [a[j], a[i]];
+  }
+  return a;
+}
+
+// ==================== DASHBOARD ====================
+function renderDashboard(container) {
+  const stats = getStats();
+  const dueReviews = getDueReviews();
+  
+  container.innerHTML = `
+    <h2 style="margin-bottom:20px;font-size:22px;">📊 学习看板</h2>
+    
+    <div class="stats-grid">
+      <div class="stat-card">
+        <div class="stat-value">${stats.answered}<span style="font-size:18px;color:var(--text-secondary)">/${stats.total}</span></div>
+        <div class="stat-label">已答题数</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-value success">${stats.accuracy}%</div>
+        <div class="stat-label">正确率</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-value danger">${stats.wrong}</div>
+        <div class="stat-label">错题数</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-value warning">${dueReviews.length}</div>
+        <div class="stat-label">待复习</div>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-header">📈 各难度正确率</div>
+      ${['简单','中等','困难'].map(d => {
+        const ds = stats.diffStats[d];
+        const pct = ds.total > 0 ? Math.round((ds.correct / ds.total) * 100) : 0;
+        return `
+          <div style="margin-bottom:12px;">
+            <div style="display:flex;justify-content:space-between;margin-bottom:4px;">
+              <span><span class="difficulty-badge difficulty-${d}">${d}</span> ${ds.correct}/${ds.total}</span>
+              <span style="font-weight:700;">${pct}%</span>
+            </div>
+            <div class="progress-bar-outer">
+              <div class="progress-bar-inner" style="width:${pct}%;${pct>=80?'background:var(--success)':pct>=50?'background:var(--warning)':'background:var(--danger)'}"></div>
+            </div>
+          </div>`;
+      }).join('')}
+    </div>
+
+    <div class="card">
+      <div class="card-header">🧠 艾宾浩斯记忆状态</div>
+      <div class="ebbinghaus-timeline">
+        ${EBBINGHAUS_STAGES.map(s => {
+          let cls = '';
+          const inStage = Object.values(appData.reviews).filter(r => r.stage === s.stage).length;
+          if (inStage > 0) cls = 'active';
+          return `<div class="timeline-stage ${cls}">
+            <div class="timeline-day">Day ${s.stage}</div>
+            <div class="timeline-label">${s.name}复习 (${s.hours}h)</div>
+            <div style="font-size:12px;margin-top:4px;font-weight:600;">${inStage}题</div>
+          </div>`;
+        }).join('')}
+        <div class="timeline-stage ${stats.mastered > 0 ? 'done' : ''}">
+          <div class="timeline-day">✅</div>
+          <div class="timeline-label">已掌握</div>
+          <div style="font-size:12px;margin-top:4px;font-weight:600;">${stats.mastered}题</div>
+        </div>
+      </div>
+    </div>
+
+    <div style="display:flex;gap:12px;flex-wrap:wrap;">
+      <button class="btn btn-primary btn-lg" onclick="navigateTo('practice')">✍️ 开始顺序练习</button>
+      <button class="btn btn-outline btn-lg" onclick="navigateTo('random')">🎲 随机刷题</button>
+      <button class="btn btn-outline btn-lg" onclick="navigateTo('review')" style="${dueReviews.length>0?'border-color:var(--danger);color:var(--danger);':''}">
+        🧠 复习 (${dueReviews.length}题待复习)
+      </button>
+    </div>
+
+    <div style="margin-top:24px;text-align:center;">
+      <span class="reset-link" onclick="resetAll()">🔄 重置全部学习记录</span>
+    </div>
+  `;
+}
+
+// ==================== PRACTICE PAGE (Sequential) ====================
+function renderPractice(container) {
+  const idx = appData.currentIndex;
+  if (idx >= ALL_QUESTIONS.length) {
+    container.innerHTML = `
+      <div class="card" style="text-align:center;">
+        <div style="font-size:64px;margin:20px 0;">🎉</div>
+        <h2>恭喜！你已完成全部题目</h2>
+        <p style="color:var(--text-secondary);margin:12px 0;">建议去"艾宾浩斯复习"巩固错题</p>
+        <button class="btn btn-primary" onclick="appData.currentIndex=0;saveData(appData);navigateTo('practice')">重新开始</button>
+        <button class="btn btn-outline" onclick="navigateTo('review')">去复习</button>
+      </div>`;
+    return;
+  }
+  
+  const q = ALL_QUESTIONS[idx];
+  const prevAnswer = appData.answers[q.id];
+  
+  container.innerHTML = `
+    <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:20px;">
+      <h2 style="font-size:22px;">✍️ 顺序练习</h2>
+      <span style="color:var(--text-secondary);">${idx + 1} / ${ALL_QUESTIONS.length}</span>
+    </div>
+    <div class="progress-bar-outer">
+      <div class="progress-bar-inner" style="width:${((idx+1)/ALL_QUESTIONS.length*100).toFixed(1)}%"></div>
+    </div>
+    ${renderQuestionCard(q, prevAnswer, 'practice')}
+  `;
+}
+
+// ==================== RANDOM PAGE ====================
+function renderRandom(container) {
+  // Generate random order if needed
+  if (appData.randomOrder.length === 0) {
+    appData.randomOrder = shuffleArray(ALL_QUESTIONS.map(q => q.id));
+    saveData(appData);
+  }
+  
+  const currentRandomIdx = appData.randomCurrentIdx || 0;
+  if (currentRandomIdx >= appData.randomOrder.length) {
+    container.innerHTML = `
+      <div class="card" style="text-align:center;">
+        <div style="font-size:64px;margin:20px 0;">🎉</div>
+        <h2>本轮随机刷题完成！</h2>
+        <button class="btn btn-primary" onclick="appData.randomOrder=shuffleArray(ALL_QUESTIONS.map(q=>q.id));appData.randomCurrentIdx=0;saveData(appData);navigateTo('random')">再来一轮</button>
+      </div>`;
+    return;
+  }
+  
+  const qid = appData.randomOrder[currentRandomIdx];
+  const q = ALL_QUESTIONS.find(qq => qq.id === qid);
+  const prevAnswer = appData.answers[qid];
+  
+  container.innerHTML = `
+    <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:20px;">
+      <h2 style="font-size:22px;">🎲 随机刷题</h2>
+      <span style="color:var(--text-secondary);">${currentRandomIdx + 1} / ${appData.randomOrder.length}</span>
+    </div>
+    <div class="progress-bar-outer">
+      <div class="progress-bar-inner" style="width:${((currentRandomIdx+1)/appData.randomOrder.length*100).toFixed(1)}%"></div>
+    </div>
+    ${renderQuestionCard(q, prevAnswer, 'random')}
+  `;
+}
+
+// ==================== QUESTION CARD ====================
+function renderQuestionCard(q, prevAnswer, mode) {
+  const isAnswered = !!prevAnswer;
+  const userAnswer = prevAnswer?.userAnswer || '';
+  
+  return `
+    <div class="card" id="questionCard">
+      <div style="display:flex;align-items:center;gap:8px;margin-bottom:12px;">
+        <span class="question-number">${q.id}</span>
+        <span class="difficulty-badge difficulty-${q.difficulty}">${q.difficulty}</span>
+        <span style="color:var(--text-secondary);font-size:12px;">${q.type}</span>
+      </div>
+      <div class="question-text">${escapeHtml(q.question)}</div>
+      <div class="options-list">
+        ${['A','B','C','D'].map(letter => {
+          let cls = '';
+          if (isAnswered) {
+            if (letter === q.answer) cls = 'reveal-correct';
+            if (letter === userAnswer && letter !== q.answer) cls = 'wrong';
+            if (letter === userAnswer && letter === q.answer) cls = 'correct';
+          } else if (userAnswer === letter) {
+            cls = 'selected';
+          }
+          return `
+            <div class="option-item ${cls}" onclick="${isAnswered ? '' : `selectOption('${letter}', ${q.id}, '${mode}')`}" id="opt-${letter}">
+              <div class="option-letter">${letter}</div>
+              <div class="option-text">${escapeHtml(q.options[letter])}</div>
+            </div>`;
+        }).join('')}
+      </div>
+      <div class="feedback ${isAnswered ? (userAnswer === q.answer ? 'correct' : 'wrong') : ''} ${isAnswered ? 'show' : ''}" id="feedbackArea">
+        ${isAnswered ? (userAnswer === q.answer 
+          ? '✅ 回答正确！太棒了！'
+          : `❌ 回答错误。正确答案是 <strong>${q.answer}. ${escapeHtml(q.options[q.answer])}</strong>`) 
+        : ''}
+      </div>
+      ${isAnswered ? `
+        <div style="margin-top:16px;">
+          <p style="font-size:13px;color:var(--text-secondary);margin-bottom:8px;">你对这道题的记忆程度：</p>
+          <div class="confidence-selector" id="confidenceSelector">
+            <div class="confidence-btn" onclick="setConfidence(${q.id}, 1, this)" data-level="1">😰 完全忘了</div>
+            <div class="confidence-btn" onclick="setConfidence(${q.id}, 2, this)" data-level="2">🤔 有点模糊</div>
+            <div class="confidence-btn" onclick="setConfidence(${q.id}, 3, this)" data-level="3">😊 基本掌握</div>
+            <div class="confidence-btn" onclick="setConfidence(${q.id}, 4, this)" data-level="4">💪 完全掌握</div>
+          </div>
+          <button class="btn btn-primary btn-block" id="nextBtn" style="margin-top:12px;" onclick="nextQuestion('${mode}')">
+            ${mode === 'practice' ? (appData.currentIndex >= ALL_QUESTIONS.length - 1 ? '完成' : '下一题 →') : '下一题 →'}
+          </button>
+        </div>
+      ` : ''}
+    </div>
+  `;
+}
+
+function escapeHtml(str) {
+  const div = document.createElement('div');
+  div.textContent = str;
+  return div.innerHTML;
+}
+
+// Currently selected option (before submit)
+let selectedOption = null;
+
+function selectOption(letter, qid, mode) {
+  if (appData.answers[qid]) return; // already answered
+  selectedOption = letter;
+  
+  // Update UI
+  document.querySelectorAll('.option-item').forEach(el => el.classList.remove('selected'));
+  document.getElementById('opt-' + letter).classList.add('selected');
+  
+  // Submit immediately
+  submitAnswer(qid, letter, mode);
+}
+
+function submitAnswer(qid, letter, mode) {
+  const q = ALL_QUESTIONS.find(qq => qq.id === qid);
+  const correct = letter === q.answer;
+  
+  appData.answers[qid] = {
+    userAnswer: letter,
+    correct: correct,
+    timestamp: Date.now()
+  };
+  
+  // Auto-schedule Ebbinghaus review based on correctness
+  if (!correct) {
+    // Wrong answer: start from stage 0 (20 min review)
+    scheduleNextReview(qid, 1);
+  } else if (!appData.reviews[qid]) {
+    // First-time correct: schedule at stage 2 (2-day review)
+    scheduleNextReview(qid, 4);
+  }
+  // If already in review system and correct, keep existing schedule (user can adjust with confidence)
+  
+  saveData(appData);
+  
+  // Re-render with feedback
+  const main = document.getElementById('mainContent');
+  if (mode === 'practice') renderPractice(main);
+  else if (mode === 'random') renderRandom(main);
+  else if (mode === 'review') renderReviewSession(main, currentReviewQid, currentReviewIdx, currentReviewList);
+  
+  updateBadges();
+  selectedOption = null;
+}
+
+function setConfidence(qid, level, el) {
+  // Update UI
+  document.querySelectorAll('#confidenceSelector .confidence-btn').forEach(b => b.classList.remove('selected'));
+  el.classList.add('selected');
+  
+  // Schedule review based on confidence
+  scheduleNextReview(qid, level);
+}
+
+function nextQuestion(mode) {
+  // Auto-apply default confidence if user didn't explicitly set one
+  const qid = mode === 'review' ? currentReviewQid : 
+    mode === 'practice' ? ALL_QUESTIONS[appData.currentIndex]?.id :
+    ALL_QUESTIONS.find(qq => qq.id === appData.randomOrder[appData.randomCurrentIdx || 0])?.id;
+  
+  if (qid && appData.answers[qid] && !appData.reviews[qid]?.lastReview) {
+    // User answered but hasn't set confidence yet — apply default based on correctness
+    const defaultConfidence = appData.answers[qid].correct ? 3 : 1;
+    scheduleNextReview(qid, defaultConfidence);
+  }
+  
+  if (mode === 'practice') {
+    appData.currentIndex++;
+    saveData(appData);
+    renderPractice(document.getElementById('mainContent'));
+  } else if (mode === 'random') {
+    appData.randomCurrentIdx = (appData.randomCurrentIdx || 0) + 1;
+    saveData(appData);
+    renderRandom(document.getElementById('mainContent'));
+  } else if (mode === 'review') {
+    currentReviewIdx++;
+    if (currentReviewIdx >= currentReviewList.length) {
+      const main = document.getElementById('mainContent');
+      main.innerHTML = `
+        <div class="card" style="text-align:center;">
+          <div style="font-size:64px;margin:20px 0;">🎉</div>
+          <h2>本轮复习完成！</h2>
+          <p style="color:var(--text-secondary);margin:12px 0;">已复习 ${currentReviewList.length} 道题目，记忆得到巩固。</p>
+          <div class="stats-grid" style="margin:20px 0;">
+            <div class="stat-card">
+              <div class="stat-value success">${Object.values(appData.reviews).filter(r => r.stage === 'mastered').length}</div>
+              <div class="stat-label">已掌握题目</div>
+            </div>
+            <div class="stat-card">
+              <div class="stat-value">${getDueReviews().length}</div>
+              <div class="stat-label">仍待复习</div>
+            </div>
+          </div>
+          <button class="btn btn-primary" onclick="navigateTo('review')">返回复习列表</button>
+          <button class="btn btn-outline" onclick="navigateTo('dashboard')">返回看板</button>
+        </div>`;
+      return;
+    }
+    currentReviewQid = currentReviewList[currentReviewIdx];
+    renderReviewSession(document.getElementById('mainContent'), 
+      currentReviewQid, currentReviewIdx, currentReviewList);
+  }
+}
+
+// ==================== REVIEW PAGE ====================
+let currentReviewList = [];
+let currentReviewIdx = 0;
+let currentReviewQid = null;
+
+function renderReview(container) {
+  const dueReviews = getDueReviews();
+  const reviewingAll = Object.entries(appData.reviews)
+    .filter(([_, r]) => r.nextReview !== null && r.stage !== 'mastered')
+    .sort((a, b) => (a[1].nextReview || 0) - (b[1].nextReview || 0));
+  
+  container.innerHTML = `
+    <h2 style="margin-bottom:20px;font-size:22px;">🧠 艾宾浩斯记忆复习</h2>
+    
+    <div class="card">
+      <div class="card-header">📖 艾宾浩斯遗忘曲线原理</div>
+      <p style="color:var(--text-secondary);font-size:14px;line-height:1.8;">
+        遗忘曲线表明：新知识在<strong>20分钟后仅剩58%</strong>，<strong>1天后剩33%</strong>。
+        本系统在答题后安排<strong>7个复习节点</strong>（20分钟→1天→2天→4天→7天→15天→30天），
+        每次复习时根据你的掌握程度动态调整复习间隔，帮助你将知识转化为长期记忆。
+      </p>
+      <div class="ebbinghaus-timeline">
+        ${EBBINGHAUS_STAGES.map(s => {
+          const inStage = Object.values(appData.reviews).filter(r => r.stage === s.stage).length;
+          const dueInStage = Object.values(appData.reviews).filter(r => r.stage === s.stage && r.nextReview && r.nextReview <= Date.now()).length;
+          let cls = dueInStage > 0 ? 'due' : inStage > 0 ? 'active' : '';
+          return `<div class="timeline-stage ${cls}">
+            <div class="timeline-day">${s.hours >= 24 ? 'D' + Math.round(s.hours/24) : Math.round(s.hours*60) + 'min'}</div>
+            <div class="timeline-label">${s.name}</div>
+            <div style="font-size:11px;margin-top:2px;">${inStage}题${dueInStage>0?' 🔔'+dueInStage:''}</div>
+          </div>`;
+        }).join('')}
+      </div>
+    </div>
+
+    ${dueReviews.length > 0 ? `
+      <div class="card" style="border:2px solid var(--danger);">
+        <div class="card-header" style="color:var(--danger);">🔔 待复习 (${dueReviews.length}题)</div>
+        <p style="color:var(--text-secondary);font-size:13px;margin-bottom:12px;">以下题目已到复习时间，建议立即复习以巩固记忆</p>
+        <button class="btn btn-danger btn-block" style="background:var(--danger);" onclick="startReviewSession(${JSON.stringify(dueReviews)})">
+          开始本轮复习
+        </button>
+      </div>
+    ` : `
+      <div class="empty-state card">
+        <div class="icon">🎉</div>
+        <p>当前没有待复习的题目</p>
+        <p style="font-size:13px;">先去刷题，错题会自动加入复习计划</p>
+      </div>
+    `}
+
+    ${reviewingAll.length > 0 ? `
+      <div class="card">
+        <div class="card-header">📋 复习队列 (${reviewingAll.length}题)</div>
+        ${reviewingAll.map(([qid, r]) => {
+          const q = ALL_QUESTIONS.find(qq => qq.id === parseInt(qid));
+          if (!q) return '';
+          const stageName = EBBINGHAUS_STAGES[r.stage]?.name || '未知';
+          const timeLeft = r.nextReview ? Math.round((r.nextReview - Date.now()) / 3600000) : 0;
+          return `
+            <div class="review-item" onclick="startSingleReview(${qid})">
+              <span class="q-preview">${q.question.substring(0, 40)}...</span>
+              <span class="stage-info">${stageName} · ${timeLeft > 0 ? timeLeft + '小时后' : '现在'}</span>
+            </div>`;
+        }).join('')}
+      </div>
+    ` : `<div class="empty-state card"><p>暂无复习任务。答完题目后系统会自动安排复习计划。</p></div>`}
+  `;
+}
+
+function startReviewSession(qidList) {
+  currentReviewList = qidList;
+  currentReviewIdx = 0;
+  currentReviewQid = qidList[0];
+  const main = document.getElementById('mainContent');
+  renderReviewSession(main, currentReviewQid, 0, qidList);
+}
+
+function startSingleReview(qid) {
+  startReviewSession([parseInt(qid)]);
+}
+
+function renderReviewSession(container, qid, idx, list) {
+  const q = ALL_QUESTIONS.find(qq => qq.id === qid);
+  if (!q) { navigateTo('review'); return; }
+  
+  const prevAnswer = appData.answers[qid];
+  const reviewData = appData.reviews[qid];
+  
+  container.innerHTML = `
+    <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:20px;">
+      <h2 style="font-size:22px;">🧠 艾宾浩斯复习</h2>
+      <button class="btn btn-outline btn-sm" onclick="navigateTo('review')">← 返回列表</button>
+    </div>
+    <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:4px;">
+      <span style="color:var(--text-secondary);font-size:14px;">第 ${idx + 1} / ${list.length} 题</span>
+      <span style="font-size:12px;color:var(--text-secondary);">
+        复习阶段：${EBBINGHAUS_STAGES[reviewData?.stage || 0]?.name || '初次'} | 
+        上次：${reviewData?.lastReview ? new Date(reviewData.lastReview).toLocaleDateString('zh-CN') : '首次'}
+      </span>
+    </div>
+    <div class="progress-bar-outer">
+      <div class="progress-bar-inner" style="width:${((idx+1)/list.length*100).toFixed(1)}%"></div>
+    </div>
+    ${renderQuestionCard(q, prevAnswer, 'review')}
+  `;
+}
+
+// ==================== WRONG BOOK ====================
+function renderWrongBook(container) {
+  const wrongQuestions = Object.entries(appData.answers)
+    .filter(([_, a]) => !a.correct)
+    .map(([qid]) => ALL_QUESTIONS.find(q => q.id === parseInt(qid)))
+    .filter(Boolean);
+  
+  container.innerHTML = `
+    <h2 style="margin-bottom:20px;font-size:22px;">📕 错题本</h2>
+    
+    ${wrongQuestions.length === 0 ? `
+      <div class="empty-state card">
+        <div class="icon">🌟</div>
+        <p>目前没有错题，继续加油！</p>
+      </div>
+    ` : `
+      <div class="card">
+        <div class="card-header">共 ${wrongQuestions.length} 道错题</div>
+        ${wrongQuestions.map(q => {
+          const ans = appData.answers[q.id];
+          return `
+            <div class="review-item" onclick="reviewWrongQuestion(${q.id})" style="flex-direction:column;align-items:flex-start;gap:8px;">
+              <div style="display:flex;align-items:center;gap:8px;width:100%;">
+                <span class="difficulty-badge difficulty-${q.difficulty}">${q.difficulty}</span>
+                <span class="q-preview" style="flex:1;">${q.question.substring(0, 50)}...</span>
+              </div>
+              <div style="font-size:12px;color:var(--text-secondary);display:flex;gap:16px;">
+                <span>你的答案：<span style="color:var(--danger);font-weight:600;">${ans.userAnswer}. ${q.options[ans.userAnswer]?.substring(0, 30)}...</span></span>
+                <span>正确答案：<span style="color:var(--success);font-weight:600;">${q.answer}. ${q.options[q.answer]?.substring(0, 30)}...</span></span>
+              </div>
+            </div>`;
+        }).join('')}
+        <button class="btn btn-outline btn-block" style="margin-top:16px;" onclick="startReviewSession(${JSON.stringify(wrongQuestions.map(q=>q.id))})">
+          复习全部错题
+        </button>
+      </div>
+    `}
+  `;
+}
+
+function reviewWrongQuestion(qid) {
+  startSingleReview(qid);
+}
+
+// ==================== RESET ====================
+function resetAll() {
+  if (confirm('确定要重置全部学习记录吗？此操作不可恢复！')) {
+    localStorage.removeItem(STORAGE_KEY);
+    appData = loadData();
+    navigateTo('dashboard');
+  }
+}
+
+// ==================== INIT ====================
+document.getElementById('sidebarNav').addEventListener('click', (e) => {
+  const navItem = e.target.closest('.nav-item');
+  if (navItem) {
+    navigateTo(navItem.dataset.page);
+  }
+});
+
+// Load dashboard by default
+renderDashboard(document.getElementById('mainContent'));
+updateBadges();
+</script>
+</body>
+</html>
