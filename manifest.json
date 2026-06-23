@@ -1,0 +1,23 @@
+{
+  "name": "技术转移工程师题库",
+  "short_name": "技转题库",
+  "description": "技术转移工程师专业知识练习 - 含艾宾浩斯记忆复习",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#f5f7fa",
+  "theme_color": "#1a3c5e",
+  "orientation": "portrait-primary",
+  "icons": [
+    {
+      "src": "icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png"
+    },
+    {
+      "src": "icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    }
+  ]
+}
